@@ -2,19 +2,26 @@
 
 **非官方 iOS 修改版** · 分段练习、整曲变速、封面选曲与曲库迁移
 
-[**下载 EZ 补丁 ZIP**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip)　|　[版本说明与校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest)　|　[English](README.en.md)　|　[反馈问题](https://github.com/fjdaklfdls/Dynamite-EZ/issues)
+[**下载 Dynamite-EZ.ipa**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ.ipa)　|　[版本说明与校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest)　|　[English](README.en.md)　|　[反馈问题](https://github.com/fjdaklfdls/Dynamite-EZ/issues)
 
-## 在电脑上生成安装包
+## 安装
 
-需要 iOS / iPadOS 14 或更高版本。补丁可离线使用，基础游戏、歌曲和存档需自行准备。
+**下载上方的 IPA，签名后即可安装。无需另下基础游戏或自行打补丁。** 支持 iOS / iPadOS 14 及以上。
 
-1. **先备份。** 如果已安装 Dynamite 或 EZ，请把两个应用的 Documents 分别备份到电脑。**要带本地成绩的老玩家，请先读下方的方案 C，暂时不要导歌。**
-2. 下载并解压上方的 **Dynamite-EZ-Patch.zip**。用电脑上的新版 Chrome 或 Edge 打开 **Dynamite-EZ.html**。请使用 Releases 中的补丁包，仓库里的 `patcher.html` 是开发模板。
-3. 在 [EDTA-gif 谱面仓库的 iOS 发布页](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable) 的 **Assets** 中找到 `Dynamite_filesharing.ipa`（1.0.2，build 59）。请使用你有权使用、未经修改或重签的文件。
-4. 点 **选择 IPA → 生成 EZ 安装包 → 保存 Dynamite-EZ.ipa**。文件只在本机处理。补丁会校验输入和输出文件，版本不符时会停止。
-5. **生成的 IPA 需要重新签名。** 连接设备，用 Sideloadly 等工具选择刚保存的 IPA，为应用和内嵌组件重新签名并安装。EZ 使用单独的应用标识符，可以和 Dynamite 共存。以后覆盖更新 EZ 时，请沿用相同的签名账号和应用标识符。
+1. **先备份。** 如果已有 Dynamite 或 EZ 存档，请把两个应用的 Documents 分别备份到电脑。要带本地成绩的老玩家，请先读下方的方案 C，暂时不要导歌。
+2. **签名并安装。** 在电脑上打开 Sideloadly 等签名工具，连接设备并选择下载好的 `Dynamite-EZ.ipa`，为应用和内嵌组件签名后安装。EZ 可以和 Dynamite 共存。覆盖更新 EZ 时请沿用原来的签名账号和应用标识符。
+3. **打开 Single Play。** 点 **Browse → Chart Store** 搜歌，或用 **Import ZIP** 导入本地谱包。普通模式照常打歌。**Practice 和 Custom 均不保存成绩。**
 
-打开 **Single Play**。第一次玩可以点 **Browse → Chart Store** 搜歌，或用 **Import ZIP** 导入本地谱包。普通模式照常打歌，**Practice 和 Custom 均不保存成绩**。
+<details>
+<summary>可选方式 · 用已有的 Dynamite 安装包在本机生成 EZ</summary>
+
+如果你已经下载了上面的 IPA，直接跳过这一步。
+
+1. 在电脑上解压 [Dynamite-EZ-Patch.zip](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip)，用新版 Chrome 或 Edge 打开 **Dynamite-EZ.html**。
+2. 选择 [EDTA-gif 谱面仓库提供的 iOS 1.0.2（build 59）](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable) 未经修改、未经重签的 `Dynamite_filesharing.ipa`。
+3. 点 **生成 EZ 安装包 → 保存 Dynamite-EZ.ipa**，再按上方步骤签名安装。文件只在本机处理，补丁会校验输入和输出文件。
+
+</details>
 
 ## 练习和自定义
 
@@ -85,8 +92,10 @@ Browse → Export，点选多张封面，再点 Save ZIP，选择保存位置。
 - 本地支持多包导入、同名配对、去重、补缺、多选导出及扫描修复。
 - 支持 100% 背景暗度，改善启动和快速切换排序时的稳定性。
 
-## 制作与来源
+## 修改与原作
 
-Dynamite 总监 omegaPi，程序 omegaPi、北海若，维护 Little_C。完整名单见游戏内 Credits。报波 (UP) 仅负责 EZ 的修改。基础版本为 [EDTA-gif 谱面仓库](https://github.com/EDTA-gif/dynamite-charts-repository) 所链接的 [Dynamite iOS 1.0.2（build 59）](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable)。
+我是报波 (UP)。我修改了 [EDTA-gif 谱面仓库](https://github.com/EDTA-gif/dynamite-charts-repository) 提供的 [Dynamite iOS 1.0.2（build 59）](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable)，制作了 **Dynamite EZ**。这是我的非官方修改版，原作团队没有参与 EZ 的制作。
 
-报波 (UP) 目前在忙大学申请，首版测试有限，无法保证没有 Bug。1 月过后可能会继续改进。欢迎到 [Issues](https://github.com/fjdaklfdls/Dynamite-EZ/issues) 提建议或反馈问题，也欢迎参考[构建说明](BUILD.md)直接提交改进。反馈时可附设备型号、系统版本、复现步骤和错误提示，请遮住账号等个人信息。
+**原作《Dynamite》** 由 omegaPi 担任总监，omegaPi 和北海若负责程序，Little_C 负责维护。完整名单见原作的 Credits。
+
+最近比较忙，首版测试有限，没法保证完全没有 Bug。1 月过后可能会继续改进。欢迎到 [Issues](https://github.com/fjdaklfdls/Dynamite-EZ/issues) 提建议或反馈问题，也欢迎参考[构建说明](BUILD.md)直接提交改进。反馈时可附设备型号、系统版本、复现步骤和错误提示，请遮住账号等个人信息。

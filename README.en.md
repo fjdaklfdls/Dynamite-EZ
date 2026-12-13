@@ -1,23 +1,35 @@
 # Dynamite EZ for iOS
 
-[简体中文](README.md) · [Download the offline patch](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip) · [Release notes and hashes](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest)
+[**Download Dynamite-EZ.ipa**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ.ipa) · [Release notes and hashes](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest) · [简体中文](README.md) · [Report an issue](https://github.com/fjdaklfdls/Dynamite-EZ/issues)
 
 An unofficial modification of Dynamite for iOS 14 and later. Loop a few bars, play a full song at your own speed, find songs by cover and bring your library across.
 
 ## Install
 
-1. **Back up first.** Copy any existing Dynamite and EZ Documents folders to a safe place. To bring local high scores with you, follow the [empty-library migration](#keeping-local-best-scores-when-moving-to-an-empty-library) before adding any songs.
-2. On a computer, extract **Dynamite-EZ-Patch.zip** from Releases. Open **Dynamite-EZ.html** in a current Chrome or Edge and select English. The source template in this repository has no patch data.
-3. Choose your unchanged **Dynamite_filesharing.ipa** from [EDTA-gif’s build 59 release](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable). Click **Build EZ IPA**, then **Save Dynamite-EZ.ipa**. Everything runs locally. The tool verifies both files. Previously signed or modified copies will fail verification.
-4. **Re-sign before installation.** Connect your device, open a signing tool such as Sideloadly and select the generated IPA. Sign the app and its embedded components. Use the same signing account and bundle ID for future EZ updates. You can keep the base game installed separately.
+**Download the IPA above, then sign and install it.** You can skip the base game download and patching steps.
 
-This first release has limited device testing. Keep backups and report reproducible issues [on GitHub](https://github.com/fjdaklfdls/Dynamite-EZ/issues). Suggestions and contributions are welcome.
+1. **Back up first.** Copy any existing Dynamite and EZ Documents folders to a safe place. To bring local high scores with you, follow the [empty-library migration](#keeping-local-best-scores-when-moving-to-an-empty-library) before adding any songs.
+2. **Sign and install.** Connect your device to your computer, open a signing tool such as Sideloadly and select `Dynamite-EZ.ipa`. Sign the app and its embedded components. Keep the same signing account and bundle ID for future EZ updates. You can keep Dynamite installed separately.
+3. **Open Single Play.** Try **Browse → Chart Store** or use **Import ZIP** to add a local chart. Practice and Custom results are unsaved.
+
+<details>
+<summary>Optional · Generate EZ locally from an existing Dynamite IPA</summary>
+
+Skip this if you downloaded the ready-built IPA.
+
+1. Extract [Dynamite-EZ-Patch.zip](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip) on a computer. Open **Dynamite-EZ.html** in a current Chrome or Edge and select English.
+2. Choose your unchanged **Dynamite_filesharing.ipa** from [EDTA-gif’s build 59 release](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable). Click **Build EZ IPA**, then **Save Dynamite-EZ.ipa**. Everything runs locally. The tool verifies both files.
+3. Sign and install the saved IPA as described above.
+
+</details>
 
 ## Credits
 
-Dynamite credits omegaPi as director, omegaPi and 北海若 as programmers, and Little_C for maintenance. See the in-game Credits for the full list. 报波 (UP) modified [Dynamite iOS 1.0.2, build 59, linked by the EDTA-gif chart repository](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable) to make it easier to get started. Suggestions, bug reports and improvements on GitHub are welcome.
+I’m 报波 (UP). I made **Dynamite EZ** by modifying [Dynamite for iOS 1.0.2 (build 59)](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable) from the [EDTA-gif chart repository](https://github.com/EDTA-gif/dynamite-charts-repository). This is my unofficial modification. The original developers did not work on EZ.
 
-Choose **Single Play**. For your first chart, use **Browse → Chart Store** or choose **Import ZIP** for a local file. The Chart Store in Browse is the EZ catalog.
+**Dynamite** was directed by omegaPi, programmed by omegaPi and 北海若, and maintained by Little_C. See the original game’s Credits for the full list.
+
+I’m busy at the moment, so testing has been limited. I may continue development after January. [Bug reports](https://github.com/fjdaklfdls/Dynamite-EZ/issues), suggestions and [contributions](BUILD.md) are welcome.
 
 ## Controls
 

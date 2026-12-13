@@ -1,6 +1,6 @@
 # Building Dynamite EZ
 
-Players can use the [offline patch](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest). This page is for contributors who want to build and test the code.
+Players can [download the ready-built IPA](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ.ipa) or use the optional [offline patch](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip). This page is for contributors who want to build and test the code.
 
 ## Build from source
 
@@ -18,9 +18,9 @@ $env:LD64_LLD = 'C:\Program Files\LLVM\bin\ld64.lld.exe'
 & $python make_patch.py "$env:DYNAMITE_DIR\Dynamite_filesharing.ipa" out
 ```
 
-If the linker is on PATH, omit `LD64_LLD`. The default game folder is the current working directory. Leave Python assertions enabled. The builder verifies the silent startup variant and catalog, compiles the add-on for ARM64 and writes `Dynamite-EZ.ipa` into the game folder. It also writes a local `build.ipa`. Both contain game assets. Keep them, all player data and signing files out of commits and public releases.
+If the linker is on PATH, omit `LD64_LLD`. The default game folder is the current working directory. Leave Python assertions enabled. The builder verifies the silent startup variant and catalog, compiles the add-on for ARM64 and writes `Dynamite-EZ.ipa` into the game folder. It also writes a local `build.ipa`. Keep local build outputs out of source control. Never include player data or signing files in commits or releases.
 
-The second command generates `out/Dynamite-EZ.html`. It combines the template, EZ plug-in and build-specific edits. Unchanged data comes from the player's file. The patched archive stores some members uncompressed. Its file size and hash differ from the development IPA. Generation verifies that every uncompressed member matches. Re-sign the app and its frameworks before installing.
+The second command generates `out/Dynamite-EZ.html`. It combines the template, EZ plug-in and build-specific edits. Unchanged data comes from the player's file. The patched archive stores some members uncompressed. Its file size and hash differ from the development IPA. Generation verifies that every uncompressed member matches. The v1.0.0 release IPA matches the offline patcher output. Sign the app and its frameworks before installing.
 
 ## Test
 
