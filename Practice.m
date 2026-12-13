@@ -530,7 +530,8 @@ static DTLab *lab;
  Obj list=getRef(notesClass,"Instances");int n;Obj *notes=elements(list,&n);
  if(!notes||list!=unwrap(hNotes)||n!=count)return NO;
  double priorScale=map.scale,priorSpeed=map.commandSpeed;
- map=mapping(settings,customRun?1:baseSpeed);
+ // Both modes scale the Single Play speed captured before the first reset.
+ map=mapping(settings,baseSpeed);
  float speed=map.commandSpeed;
  field_static_set_value(flowField,&speed);
  [self setClock:seconds];
@@ -771,8 +772,8 @@ static DTLab *lab;
   if(flag(pauseField))call0(pause,"_trigger");
   if(flag(pauseField)){[self practiceFailed:@"Could not start the chart."];return;}
   call0(src,"Pause");
-  resultText=[NSString stringWithFormat:@"CUSTOM    ·    Song %.2f×    ·    Scroll %.2f×    ·    %@    ·    Window %.0f%%",
-    settings.rate,settings.flow,settings.dynamix?@"Dynamix":@"Dynamite",100*settings.window];
+  resultText=[NSString stringWithFormat:@"CUSTOM    ·    Song %.2f×    ·    Scroll %.2f× → %.2f    ·    %@    ·    Window %.0f%%",
+    settings.rate,settings.flow,baseSpeed*map.velocity,settings.dynamix?@"Dynamix":@"Dynamite",100*settings.window];
   customLoaded=YES;
   report([NSString stringWithFormat:@"%@    BPM %.2f    tier %d",resultText,chartBPM,chartTier]);
   return;

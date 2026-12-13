@@ -43,7 +43,7 @@ The native list keeps the selected song when you change difficulty order. Sort B
 
 ## Custom mode
 
-Select the song and difficulty in Single Play, then tap **Custom**. Adjust song speed (0.50×–2.00×), scroll speed (0.25×–4.00×), judgment rules and timing window (25–200%). Scroll is an absolute value that replaces Single Play’s speed. The scroll and window settings are independent of song speed. Exit closes the settings. Start plays the full chart with the game's pause and continue controls. The original result screen shows the score, grade, judgment counts, performance graph and Back and Retry controls. The result strip shows all four settings. The setup window and result screen both say “Results are not saved.” If the native selection screen stays open during launch, choose Keep waiting while the chart loads. Use Cancel Custom only if you cancelled the game's launch.
+Select the song and difficulty in Single Play, then tap **Custom**. Adjust song speed (0.50×–2.00×), Scroll factor (0.25×–4.00×), judgment rules and timing window (25–200%). Scroll factor multiplies your Single Play speed. At 1.00× you keep your usual speed. The scroll and window settings are independent of song speed. Exit closes the settings. Start plays the full chart with the game's pause and continue controls. The original result screen shows the score, grade, judgment counts, performance graph and Back and Retry controls. The result strip shows all four settings, with the resulting scroll speed after the arrow. The setup window and result screen both say “Results are not saved.” If the native selection screen stays open during launch, choose Keep waiting while the chart loads. Use Cancel Custom only if you cancelled the game's launch.
 
 If audio stops or remains stuck while starting, resume from the pause controls. EZ keeps the last valid chart position when the decoder resets. Interruption recovery preserves the attempt’s judgments. Manually seeking in Practice still starts a new attempt.
 
@@ -132,11 +132,11 @@ For ordinary packs use standard ZIP32 with Store or Deflate and no password. Bat
 
 ## Timing
 
-Leave Flow or Scroll at **1.00×** and Judgment or Window at **100%** for the usual settings. Keep flow and Keep timing start enabled in Practice, so you can change the song speed without multiplying or dividing either setting. Practice uses your Single Play speed as its baseline. Custom uses the game's standard 1.00× baseline even if you chose a different speed in Single Play.
+Leave Flow or Scroll factor at **1.00×** and Judgment or Window at **100%** for the usual settings. Keep flow and Keep timing start enabled in Practice, so you can change the song speed without multiplying or dividing either setting. Practice and Custom both use your Single Play speed as the baseline. For example, a Single Play speed of 1.30 and a Custom scroll factor of 1.50× give a scroll speed of 1.95.
 
 Chart offsets stay in song milliseconds. The player calibration and native delay stay in real milliseconds as the song rate changes. Rendering and judgment read the same single-precision clock. Only Practice skips the trailing miss animation for a finished hold. Native hit effects and judgment remain in place.
 
-In Practice both compensation switches start on. At 0.5× music and default settings, the target reading speed is 1× and the real-time targets for Perfect and Good are ±65 and ±165 milliseconds. Turn off Keep timing for chart-relative windows (twice as long at half speed). Turn off Keep flow for movement proportional to music speed. Each slider multiplies the chosen baseline. The readout is a target calculated from the native thresholds. Actual input also depends on device latency, frame rate and Dynamite’s original gameplay logic.
+In Practice both compensation switches start on. At 0.5× music and default settings, the target reading speed matches your Single Play speed and the real-time targets for Perfect and Good are ±65 and ±165 milliseconds. Turn off Keep timing for chart-relative windows (twice as long at half speed). Turn off Keep flow for movement proportional to music speed. Each slider multiplies the chosen baseline. The readout is a target calculated from the native thresholds. Actual input also depends on device latency, frame rate and Dynamite’s original gameplay logic.
 
 ## Implementation
 

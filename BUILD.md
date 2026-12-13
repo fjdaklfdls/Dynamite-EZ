@@ -20,12 +20,13 @@ $env:LD64_LLD = 'C:\Program Files\LLVM\bin\ld64.lld.exe'
 
 If the linker is on PATH, omit `LD64_LLD`. The default game folder is the current working directory. Leave Python assertions enabled. The builder verifies the silent startup variant and catalog, compiles the add-on for ARM64 and writes `Dynamite-EZ.ipa` into the game folder. It also writes a local `build.ipa`. Keep local build outputs out of source control. Never include player data or signing files in commits or releases.
 
-The second command generates `out/Dynamite-EZ.html`. It combines the template, EZ plug-in and build-specific edits. Unchanged data comes from the player's file. The patched archive stores some members uncompressed. Its file size and hash differ from the development IPA. Generation verifies that every uncompressed member matches. The v1.0.0 release IPA matches the offline patcher output. Sign the app and its frameworks before installing.
+The second command generates `out/Dynamite-EZ.html`. It combines the template, EZ plug-in and build-specific edits. Unchanged data comes from the player's file. The patched archive stores some members uncompressed. Its file size and hash differ from the development IPA. Generation verifies that every uncompressed member matches. The release IPA matches the offline patcher output. Sign the app and its frameworks before installing.
 
 ## Test
 
 ```powershell
 & $python test_scores.py
+& $python test_scroll.py
 & $python test_repo.py
 & $python test_library.py -v
 foreach ($test in 'timing_test','launch_test','map_test') {
@@ -38,6 +39,7 @@ node test_patch.mjs out/Dynamite-EZ.html "$env:DYNAMITE_DIR\Dynamite_filesharing
 ```
 
 - `test_scores.py` checks the compiled ARM64 score paths and timing comparisons at two load addresses, background dimming, repeated sort taps and Practice hold cleanup.
+- `test_scroll.py` runs the compiled chart positioning method with simulated Unity field access. It checks the speed written by Custom and Practice across native speeds, song rates, scroll factors and judgment windows.
 - `test_repo.py` exercises the ZIP64 reader. An optional path to a complete repository ZIP checks the actual entries.
 - `test_library.py` uses a model of the index rules and synthetic fixtures. It checks shared audio, incomplete indexed songs, filenames and interrupted transactions. These are host tests. They cannot verify UIKit, Files providers or frame pacing.
 - The three C tests exercise timing, launch transitions, chart levels and bounds on converted note times.

@@ -41,7 +41,7 @@
  NSString *name=songName.length?[NSString stringWithFormat:@"%@    %@",songName,selectedTier?:@""]:@"Select a song in Single Play before starting.";
  UILabel *sub=label(panel,name,frame(pad,49,inside-96,26),15);[sub setTextColor:accent()];
  strip(panel,frame(pad,84,inside,1),tint(.6,.8,.9,.38));
- NSString *names[]={@"Song speed",@"Scroll (abs.)",@"Window"};
+ NSString *names[]={@"Song speed",@"Scroll factor",@"Window"};
  for(int i=0;i<3;i++){
   double y=94+i*54;
   label(panel,names[i],frame(pad,y,115,42),16);
