@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamite EZ · iOS 离线补丁 / Offline patch</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--mint:#5af3d2;--soft:#bdcada;--line:#354354}
+body{margin:0;background:radial-gradient(ellipse at 17% -6%,#11383f 0,transparent 48%),#0c1220;color:#f3f9ff;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:750px;margin:auto;padding:clamp(22px,5vw,68px) 22px 40px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.09em;color:var(--mint)}
+h1{font-size:clamp(40px,9vw,78px);letter-spacing:-.045em;line-height:1.08;margin:36px 0 12px}
+em{color:var(--mint);font-style:normal}p{color:var(--soft);margin:8px 0 18px}
+button,.save{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:650;border-radius:9px;border:1px solid #7496a1;padding:11px 20px;background:#162837;color:white;cursor:pointer;text-decoration:none}
+button:hover,.save:hover{filter:brightness(1.16)}:focus-visible{outline:3px solid #fcca65;outline-offset:5px}
+#lang{font-size:14px;padding:7px 14px;background:none;border-color:#526777;color:#eff}
+section{background:#141f30;border:1px solid var(--line);border-radius:18px;margin:28px 0 16px;padding:clamp(16px,4vw,32px)}
+h2{margin:0;font-size:20px}code,output{overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Consolas,monospace;color:#c8d9ea}
+.name{display:block;margin:10px 0 18px}.primary,.save{color:#03201f;background:var(--mint);border-color:transparent}
+button:disabled{opacity:.46;cursor:auto}progress{width:100%;accent-color:var(--mint);height:8px;margin:18px 0 2px}
+#status{color:var(--mint);margin:16px 0 0;min-height:25px}#status.bad{color:#ffb7a7}
+#save{margin-top:18px;width:100%}details{margin:20px 0 28px;color:var(--soft);font-size:14px}summary{cursor:pointer}output{display:block;margin-top:9px}
+footer{border-top:1px solid var(--line);padding-top:16px;color:#a6b7c9;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>iOS &nbsp; / &nbsp; v1.0.0 <button id="lang">English</button></header>
+<h1>Dynamite <em>EZ</em></h1>
+<p data-i="intro"></p>
+<noscript>请用电脑浏览器打开本地文件并启用 JavaScript。Open this local file in a desktop browser with JavaScript enabled.</noscript>
+<section aria-labelledby="heading">
+<h2 id="heading" data-i="heading"></h2>
+<p>Dynamite iOS 1.0.2 · build 59</p>
+<code class="name" id="name">Dynamite_filesharing.ipa</code>
+<div class="row">
+<input type="file" id="ipa" accept=".ipa,application/octet-stream" hidden>
+<button id="pick" data-i="pick"></button>
+<button id="make" class="primary" data-i="make" disabled></button>
+</div>
+<progress id="meter" value="0" max="100" hidden></progress>
+<p role="status" aria-live="polite" id="status"></p>
+<a id="save" class="save" download="Dynamite-EZ.ipa" hidden data-i="save"></a>
+</section>
+<h2 data-i="sign"></h2>
+<p data-i="signing"></p>
+<details><summary data-i="verify"></summary><output id="hashes"></output></details>
+<footer><span>Dynamite EZ · 报波 (UP)</span><span data-i="footer"></span></footer>
+</main>
+<script id="engine">
+"use strict";
+const plan=/*PATCH_DATA*/null;
+function decode64(s){
+ const bin=atob(s),data=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+ return data;
+}
+async function sha(data){
+ const digest=await crypto.subtle.digest("SHA-256",data);
+ return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
+}
+async function buildEZ(input,spec,progress=()=>{}){
+ if(input.byteLength!==spec.length||await sha(input)!==spec.source)throw Error("wrong");
+ progress(12);
+ const parts=[];
+ let step=0;
+ for(const [start,size,header,edits] of spec.records){
+  if(start<0||size<0||start+size>input.byteLength)throw Error("bad");
+  const slice=input.subarray(start,start+size);
+  if(!header){parts.push(slice);continue;}
+  parts.push(decode64(header));
+  const stream=new Blob([slice]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  const raw=new Uint8Array(await new Response(stream).arrayBuffer());
+  let cursor=0;
+  for(const [at,n,str] of edits){
+   if(at<cursor||n<0||at+n>raw.length)throw Error("bad");
+   parts.push(raw.subarray(cursor,at),decode64(str));
+   cursor=at+n;
+  }
+  parts.push(raw.subarray(cursor));
+  progress(12+14*++step);
+ }
+ parts.push(decode64(spec.tail));
+ const output=new Blob(parts,{type:"application/octet-stream"});
+ progress(90);
+ if(output.size!==spec.resultSize||await sha(await output.arrayBuffer())!==spec.target)throw Error("bad");
+ progress(100);
+ return output;
+}
+</script>
+<script>
+"use strict";
+const labels={
+ intro:["在电脑上制作 EZ 安装包。整个过程在本机完成，文件不会上传。","Build the EZ package on your computer. All files stay on this device."],
+ heading:["选择未修改的 Dynamite 安装包","Choose the unmodified Dynamite IPA"],
+ pick:["选择 IPA","Choose IPA"],make:["生成 EZ 安装包","Build EZ IPA"],save:["保存 Dynamite-EZ.ipa","Save Dynamite-EZ.ipa"],
+ sign:["安装前请重新签名","Re-sign before installing"],
+ signing:["先备份存档。用 Sideloadly 等工具为生成的 IPA 和内嵌组件重新签名，再安装到 iPhone 或 iPad。更新 EZ 时保持签名账号和应用标识符不变。","Back up your saves. Use a sideloading tool such as Sideloadly to sign the IPA and its embedded components, then install on iPhone or iPad. Keep the same signing account and bundle ID for EZ updates."],
+ footer:["非官方修改版 · 需要 iOS 14 或更高版本","Unofficial modification · iOS 14 or later"],
+ verify:["查看 SHA-256 校验值","View SHA-256 checksums"],
+ idle:["请使用首次下载、未经签名工具处理的文件。","Use the original download before processing it with a signing tool."],
+ ready:["已选择文件。生成时将核对版本和完整性。","File selected. The build will check its version and integrity."],
+ running:["正在校验并制作安装包，请保留此页面。","Verifying and building. Leave this page open."],
+ done:["校验通过。保存后再进行签名。","Verified. Save the file, then sign it."],
+ source:["这是源代码模板。请从 GitHub Releases 下载 EZ 补丁压缩包，解压后打开 Dynamite-EZ.html。","This is the source template. Extract the EZ patch from GitHub Releases and open Dynamite-EZ.html."],
+ browser:["请在电脑上用新版 Chrome 或 Edge 打开已解压的 HTML 文件。","Open the extracted HTML in a current desktop version of Chrome or Edge."],
+ wrong:["文件不匹配。请选择未经修改的 Dynamite_filesharing.ipa（1.0.2，build 59）。请勿使用重新签名或已打补丁的文件。","Wrong file. Select the original Dynamite_filesharing.ipa (1.0.2, build 59). Re-signed and previously patched files will fail verification."],
+ bad:["无法读取文件或校验未通过。请重新下载补丁和基础 IPA 后重试。","File read or verification failed. Download a fresh patch and base IPA and try again."]
+};
+const el=id=>document.getElementById(id);
+let en=0,state="idle",link=null,busy=false;
+function show(next=state){
+ state=next;
+ el("status").textContent=labels[state][en];
+ el("status").className=["bad","wrong","browser","source"].includes(state)?"bad":"";
+}
+function render(){
+ document.documentElement.lang=en?"en":"zh-CN";
+ el("lang").textContent=en?"简体中文":"English";
+ for(const node of document.querySelectorAll("[data-i]"))node.textContent=labels[node.dataset.i][en];
+ show();
+}
+function reset(){
+ if(link)URL.revokeObjectURL(link);
+ link=null;el("save").hidden=true;el("save").removeAttribute("href");
+ el("meter").hidden=true;el("meter").value=0;
+}
+el("lang").onclick=()=>{en=1-en;render();};
+el("pick").onclick=()=>el("ipa").click();
+el("ipa").onchange=()=>{
+ reset();
+ const f=el("ipa").files[0];
+ el("name").textContent=f?f.name:"Dynamite_filesharing.ipa";
+ el("make").disabled=!f||f.size!==plan.length;
+ show(!f?"idle":el("make").disabled?"wrong":"ready");
+};
+el("make").onclick=async()=>{
+ const f=el("ipa").files[0];if(!f||busy)return;
+ reset();busy=true;el("pick").disabled=el("make").disabled=true;
+ el("meter").hidden=false;show("running");
+ try{
+  if(f.size!==plan.length)throw Error("wrong");
+  const blob=await buildEZ(new Uint8Array(await f.arrayBuffer()),plan,n=>{el("meter").value=n;});
+  link=URL.createObjectURL(blob);el("save").href=link;el("save").hidden=false;show("done");
+ }catch(e){reset();show(e.message==="wrong"?"wrong":"bad");}
+ finally{busy=false;el("pick").disabled=false;el("make").disabled=state!=="bad";}
+};
+if(!plan){state="source";el("pick").disabled=true;}
+else{
+ el("hashes").textContent="Dynamite_filesharing.ipa  "+plan.source+" · Dynamite-EZ.ipa  "+plan.target;
+ try{new DecompressionStream("deflate-raw");if(!globalThis.crypto?.subtle)throw Error();}
+ catch{state="browser";el("pick").disabled=true;}
+}
+render();
+</script>
+</body>
+</html>

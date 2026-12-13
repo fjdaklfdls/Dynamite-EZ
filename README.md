@@ -1,0 +1,92 @@
+# Dynamite EZ
+
+**非官方 iOS 修改版** · 分段练习、整曲变速、封面选曲与曲库迁移
+
+[**下载 EZ 补丁 ZIP**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip)　|　[版本说明与校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest)　|　[English](README.en.md)　|　[反馈问题](https://github.com/fjdaklfdls/Dynamite-EZ/issues)
+
+## 在电脑上生成安装包
+
+需要 iOS / iPadOS 14 或更高版本。补丁可离线使用，基础游戏、歌曲和存档需自行准备。
+
+1. **先备份。** 如果已安装 Dynamite 或 EZ，请把两个应用的 Documents 分别备份到电脑。**要带本地成绩的老玩家，请先读下方的方案 C，暂时不要导歌。**
+2. 下载并解压上方的 **Dynamite-EZ-Patch.zip**。用电脑上的新版 Chrome 或 Edge 打开 **Dynamite-EZ.html**。请使用 Releases 中的补丁包，仓库里的 `patcher.html` 是开发模板。
+3. 在 [EDTA-gif 谱面仓库的 iOS 发布页](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable) 的 **Assets** 中找到 `Dynamite_filesharing.ipa`（1.0.2，build 59）。请使用你有权使用、未经修改或重签的文件。
+4. 点 **选择 IPA → 生成 EZ 安装包 → 保存 Dynamite-EZ.ipa**。文件只在本机处理。补丁会校验输入和输出文件，版本不符时会停止。
+5. **生成的 IPA 需要重新签名。** 连接设备，用 Sideloadly 等工具选择刚保存的 IPA，为应用和内嵌组件重新签名并安装。EZ 使用单独的应用标识符，可以和 Dynamite 共存。以后覆盖更新 EZ 时，请沿用相同的签名账号和应用标识符。
+
+打开 **Single Play**。第一次玩可以点 **Browse → Chart Store** 搜歌，或用 **Import ZIP** 导入本地谱包。普通模式照常打歌，**Practice 和 Custom 均不保存成绩**。
+
+## 练习和自定义
+
+先选好歌曲和难度。
+
+- **Practice** 开启后照常开歌。曲速 **0.50×–2.00×**，音符流速 **0.25×–4.00×**，判定窗口 **25%–200%**。点右上角的规则名称，在 Dynamite 固定时间窗和 Dynamix 按 BPM 与难度计算的时间窗之间切换。暂停时拖蓝色 A 和红色 B 设置循环，拖绿色播放头预览谱面。点 Resume 或游戏自带的继续键，从区间内的绿点继续。绿点在 A 之前或已经到达、超过 B 时，从 A 开始。Clear 清除循环。
+- **Custom** 用设好的参数打完整首。点 Start 开始。结算页顶部显示曲速、流速、判定规则和判定窗口。练习和自定义均不保存成绩。
+- 两种模式都可以选择 Dynamite 或 Dynamix 判定时间窗。流速 **1.00×** 和判定窗口 **100%** 就是常规设置。只想放慢音乐，直接改曲速即可。练习模式保留默认的 Keep flow 和 Keep timing 勾选，流速沿用选曲页的设置。Custom 的 1.00× 是标准流速。都不用手动乘除曲速。
+
+## 第一次找歌
+
+在 Single Play 点 **Browse**。搜歌名、按曲名或难度排序，点封面回到选曲页。角标显示最高难度。下次打开 Browse 会回到之前的位置。
+
+- 用 **Browse → Chart Store** 打开 EDTA-gif 的 GitHub 谱面目录。这里收录 EZ 所用仓库版本的全部 1,510 首歌曲、2,136 张谱面，按曲下载。搜歌名、曲师或谱师，点封面，再点 Download。目录可以离线看，获取远程封面和下载歌曲需要能连接 raw.githubusercontent.com。
+
+## 选择一种导入方法
+
+| 手里的文件 | 对应步骤 | 怎么确认成功 |
+| --- | --- | --- |
+| 谱面 ZIP | A | Import complete 后查看新歌 |
+| 旧歌文件夹或散装文件，只搬歌曲 | B | Scan & Fix 后核对曲名、难度 |
+| 歌曲和本地最佳成绩 | C | 在空白 EZ 迁移后核对 Best |
+
+**如果想带成绩，请先看 C。** 不需要依次做 A、B、C。普通导入、Scan & Fix 和 Export 都不带成绩。
+
+### A · 在 iPad 上用 Import ZIP 加歌
+
+1. 先把 ZIP 保存到系统「文件」，不用解压。进入 **Single Play → Import ZIP**，在「文件」里选择谱包，再点右上角的「打开」。普通谱包可以多选。
+2. 在 **Add to Single Play?** 里核对曲名、难度或批次数量。例如 **Helios · TERA 18**。点 **Import** 后等待 **Import complete**。
+3. 点 **Done** 回选曲页，或点 **Show in Browse** 只看刚导入的歌曲。想看整个曲库，点左上角的 **This ZIP ×**，再清空搜索框。
+
+**普通谱包**可以把多首歌放在子文件夹或包内 ZIP 里，也可以用同名文件配对，例如 `Helios.xml`、`Helios.mp3` 和 `Helios.jpg`。封面也支持 PNG。同一首多难度可用相同曲名前缀和不同难度后缀。同名不同谱的歌曲请分文件夹放。
+
+- 导入前会先检查再写入。重复的音乐和谱面通常会跳过。仅改标题或换封面通常不影响去重。更换音乐或修改谱面可能会被识别为另一首。
+- 缺封面或音乐时选 **Import with placeholders**，用黑图或静音补齐。缺试听片段会用原曲。仍需有效的 CMap XML。
+- 普通谱包每批最多 100 首，压缩合计 160 MB，展开合计 240 MB，最多 2,048 项。嵌套 ZIP 及其展开内容都会计入。遇到损坏文件可拆成小包定位。
+
+**完整仓库 ZIP** 走单独的整库导入流程。在 Import ZIP 中**只选一个**与 EZ 内置目录匹配的[完整仓库 ZIP](https://github.com/EDTA-gif/dynamite-charts-repository/archive/00f957944b3c1a8187f240f50968443247beaa88.zip)。核对 1,510 首、2,136 张谱面，点 Import。保持前台，等待校验。曲库约 8.41 GB，ZIP 已在本机时建议另留约 18 GB 可用空间。此方式仅导入内置目录对应的歌曲。其他大型包可以先解压，保留索引和原目录结构，按 B 分批扫描。
+
+### B · 用爱思助手搬歌曲，回到 iPad 扫描
+
+**第一步，电脑端复制。** 先备份两边的 Documents。
+
+1. 连接 iPad，打开爱思助手的「应用」。找到旧版 Dynamite，点「浏览」，进入 **Documents**。把要搬的歌曲文件夹和对应的 `__rena_index_2` 导出到电脑上的新文件夹，保留索引和歌曲之间的相对路径。例如，外层文件夹可以叫 `Dynamite Charts`，里面的 `Helios GIGA 15` 同时包含索引和 `Helios(Homeee)` 歌曲文件夹。
+2. 在「应用」里找到 **Dynamite EZ → 浏览 → Documents**。点 **导入 → 选择文件夹**，选刚才整理好的整个外层文件夹，点 **OK**。看到「导入成功」后，确认 Documents 下有了这个新文件夹。**不要覆盖 EZ 根目录的索引。**
+3. 也可以在 iPad「文件 → 我的 iPad → Dynamite EZ」里新建子文件夹，把旧歌或散装文件复制进去，然后直接做第二步。
+
+**第二步，iPad 端入库。** 回到 EZ，点 **Single Play → Scan & Fix**，核对曲目，点 **Fix & Add**。看到 **Import complete** 后，点 **Done** 再打开 **Browse**，切到 **All songs** 核对曲名和难度。
+
+扫描会建立可播放的副本并保留源文件，请预留空间。没有索引也能扫描，匹配到内置目录中的已知谱面才会补回难度。未知或改过的谱面可能仍需手动提供难度信息。如果索引里的一首歌缺少部分难度，请补齐文件后重新扫描。
+
+### C · 同版 iOS 存档，连歌曲和本地成绩一起迁移
+
+1. 此办法适用于同版 iOS Dynamite（build 59）的本地存档。完全关闭两个应用，用「文件」或电脑的文件共享工具分别备份两边的 Documents。请保留原件。
+2. 确认 EZ 里还没有歌曲和成绩。把 Dynamite 的 Documents 中的 `__rena_index_2`、索引引用的歌曲文件夹和自己的 `__rena_mark_store_3` 一起复制到 EZ 的 Documents 根目录，保留原相对路径。不要再套一层 Documents。
+3. 重新进入 Single Play，选一首有历史最佳的歌曲，切到相同难度，核对 Best。缺少本地成绩文件时无法通过曲库找回成绩。无法合并两份成绩或迁移在线账号。已有曲库或成绩时，请勿覆盖。
+
+## 批量导出
+
+Browse → Export，点选多张封面，再点 Save ZIP，选择保存位置。同一音频对应多个曲目时，EZ 按曲目编号区分。编号缺失或有冲突时，该项无法导出。如果出现谱面备注确认框，请先核对其中的文字和链接。导出包含歌曲的各个难度和音画文件，不含成绩。较大的批次会自动分成多个可独立导入的 ZIP，用 Import ZIP 逐个导回。
+
+## EZ 功能一览
+
+- 练习可分段循环、暂停预览、变速，并自动补偿流速和判定窗口。
+- 自定义可按设置打完整首，在结算页查看四项参数。两种模式均不保存成绩。
+- 封面选歌、名称搜索、最高难度角标、排序保留选曲和快速滑条。
+- 曲库提供封面预览、单曲下载、完整仓库 ZIP 导入与校验。
+- 本地支持多包导入、同名配对、去重、补缺、多选导出及扫描修复。
+- 支持 100% 背景暗度，改善启动和快速切换排序时的稳定性。
+
+## 制作与来源
+
+Dynamite 总监 omegaPi，程序 omegaPi、北海若，维护 Little_C。完整名单见游戏内 Credits。报波 (UP) 仅负责 EZ 的修改。基础版本为 [EDTA-gif 谱面仓库](https://github.com/EDTA-gif/dynamite-charts-repository) 所链接的 [Dynamite iOS 1.0.2（build 59）](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable)。
+
+报波 (UP) 目前在忙大学申请，首版测试有限，无法保证没有 Bug。1 月过后可能会继续改进。欢迎到 [Issues](https://github.com/fjdaklfdls/Dynamite-EZ/issues) 提建议或反馈问题，也欢迎参考[构建说明](BUILD.md)直接提交改进。反馈时可附设备型号、系统版本、复现步骤和错误提示，请遮住账号等个人信息。

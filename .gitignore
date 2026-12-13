@@ -1,0 +1,36 @@
+# Supplied packages, local game data and signing files
+*.ipa
+*.ipa.tmp
+*.zip
+*.app/
+*.dylib
+*.mobileprovision
+*.p12
+*.pem
+*.p8
+*.cer
+*.key
+*.rnx
+__rena_*
+Documents/
+Payload/
+.env
+.env.*
+# Generated build files
+generated_catalog.h
+Dynamite-EZ.html
+*.tbd
+*.o
+*.obj
+*.dll
+*.exe
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.dSYM/
+out/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db

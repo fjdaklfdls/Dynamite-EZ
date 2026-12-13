@@ -1,0 +1,48 @@
+# Building Dynamite EZ
+
+Players can use the [offline patch](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest). This page is for contributors who want to build and test the code.
+
+## Build from source
+
+Use Windows, Python 3.11 or newer and an LLVM installation that includes the Mach-O linker `ld64.lld.exe`. The release was built on Windows with Python 3.14. Keep your base IPA outside the source tree. The only supported input is the unmodified iOS 1.0.2 build 59 file named `Dynamite_filesharing.ipa`. Its SHA-256 is `2c2686dbc7b205298360bf71f8826168905b71f1c4c6c6cd81db0c142a92bd69`.
+
+Run the following in PowerShell from the source folder. Adjust the two local paths as needed.
+
+```powershell
+python -m venv .venv
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install ziglang==0.13.0 lief==1.0.0 unicorn==2.1.4
+$env:DYNAMITE_DIR = 'C:\Dynamite'
+$env:LD64_LLD = 'C:\Program Files\LLVM\bin\ld64.lld.exe'
+& $python build.py
+& $python make_patch.py "$env:DYNAMITE_DIR\Dynamite_filesharing.ipa" out
+```
+
+If the linker is on PATH, omit `LD64_LLD`. The default game folder is the current working directory. Leave Python assertions enabled. The builder verifies the silent startup variant and catalog, compiles the add-on for ARM64 and writes `Dynamite-EZ.ipa` into the game folder. It also writes a local `build.ipa`. Both contain game assets. Keep them, all player data and signing files out of commits and public releases.
+
+The second command generates `out/Dynamite-EZ.html`. It combines the template, EZ plug-in and build-specific edits. Unchanged data comes from the player's file. The patched archive stores some members uncompressed. Its file size and hash differ from the development IPA. Generation verifies that every uncompressed member matches. Re-sign the app and its frameworks before installing.
+
+## Test
+
+```powershell
+& $python test_scores.py
+& $python test_repo.py
+& $python test_library.py -v
+foreach ($test in 'timing_test','launch_test','map_test') {
+    & $python -m ziglang cc -O2 "$test.c" -o "$test.exe"
+    if ($LASTEXITCODE) { throw "$test failed to compile" }
+    & ".\$test.exe"
+    if ($LASTEXITCODE) { throw "$test failed" }
+}
+node test_patch.mjs out/Dynamite-EZ.html "$env:DYNAMITE_DIR\Dynamite_filesharing.ipa"
+```
+
+- `test_scores.py` checks the compiled ARM64 score paths and timing comparisons at two load addresses, background dimming, repeated sort taps and Practice hold cleanup.
+- `test_repo.py` exercises the ZIP64 reader. An optional path to a complete repository ZIP checks the actual entries.
+- `test_library.py` uses a model of the index rules and synthetic fixtures. It checks shared audio, incomplete indexed songs, filenames and interrupted transactions. These are host tests. They cannot verify UIKit, Files providers or frame pacing.
+- The three C tests exercise timing, launch transitions, chart levels and bounds on converted note times.
+- The last command uses Node 22+ to run the offline HTML engine against the base file, reject corrupt inputs and verify the output. Supply a third, unused filename to keep a test IPA.
+
+## Device checks
+
+Back up both apps before testing. Try selecting two entries that share audio individually and together, including with a filter hiding one. Check the exported index, XML and notes. Scan a copy missing one indexed difficulty, then add it and scan again. Test cancellation during inspection and during a large move, then check that the old index and scores are intact. Also check Practice → Custom → results → Single Play, a normal round with Practice off, and a zero-cost retry. Record the device, iOS version, chart, and precise reproduction steps. Keep account details and save files private.
