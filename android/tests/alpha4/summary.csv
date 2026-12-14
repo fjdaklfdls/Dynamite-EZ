@@ -1,0 +1,5 @@
+scenario,build,layer,file,intervals,seconds,fps,median_ms,p95_ms,over_25ms,over_50ms,window_s,core_s,cpu_pct,target
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.4,Unity,ez4A.csv,5411,90.27,59.94,16.62,20.45,7,0,90.29,63.87,70.74,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stock4A.csv,5265,90.47,58.19,16.72,21.37,163,2,90.5,59.48,65.72,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stock4B.csv,4639,90.49,51.27,17.28,33.77,829,1,90.52,82.4,91.03,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.4,Unity,ez4B.csv,4501,90.25,49.87,17.34,33.84,961,2,90.27,73.85,81.81,60

@@ -1,6 +1,12 @@
 # Supplied packages, local game data and signing files
 *.ipa
 *.ipa.tmp
+*.apk
+*.apk.*
+*.jks
+*.keystore
+*.pass
+*.idsig
 *.zip
 *.app/
 *.dylib

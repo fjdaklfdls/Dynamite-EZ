@@ -1,0 +1,11 @@
+chart,player,api,file,intervals,seconds,fps,median_ms,p95_ms,over_25ms,over_50ms
+Helios TERA 18,ARMv7,30,test30_32.csv,1494,26.3,56.8,16.73,32.5,84,0
+Helios TERA 18,ARM64,35,test35_64.csv,1581,26.37,59.97,16.66,18.72,2,0
+Rainbow Socialism NORMAL 0,ARMv7,30,rain30_32.csv,3409,60.05,56.77,16.75,32.22,197,0
+Rainbow Socialism NORMAL 0,ARM64,35,rain35_64.csv,3610,60.23,59.93,16.65,18.55,4,0
+Rainbow Socialism NORMAL 0,ARM64 Custom,35,rain35_custom.csv,6418,107.2,59.87,16.66,19.19,20,1
+Rainbow Socialism NORMAL 0,ARM64 final Custom,35,rain_final.csv,6378,106.3,60.0,16.67,19.05,1,0
+Single Play 1510 songs,Original row rebuild,35,ord0.csv,66,6.02,10.97,17.33,167.42,22,18
+Single Play 1510 songs,Cached rows,35,ord2.csv,346,6.07,57.03,16.64,19.94,6,3
+Single Play 1510 songs,Level before,35,level0.csv,390,7.47,52.23,16.77,32.99,21,9
+Single Play 1510 songs,Level after,35,level1.csv,408,7.43,54.88,16.69,20.52,14,5

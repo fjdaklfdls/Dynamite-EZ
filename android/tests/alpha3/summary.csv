@@ -1,0 +1,14 @@
+scenario,build,layer,file,intervals,seconds,fps,median_ms,p95_ms,over_25ms,over_50ms,window_s,core_s,cpu_pct,target
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stockA1.csv,1809,30.15,60.0,16.64,19.95,0,0,30.17,16.35,54.19,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stockA2.csv,1807,30.12,60.0,16.68,19.88,2,0,30.13,14.5,48.12,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stockA3.csv,1805,30.13,59.9,16.66,20.23,4,0,30.14,15.8,52.42,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,ezA1.csv,1804,30.06,60.0,16.66,20.01,1,0,30.1,13.24,43.99,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,ezA2.csv,1809,30.15,60.0,16.62,20.39,0,0,30.16,14.13,46.85,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,ezA3.csv,1808,30.14,59.99,16.6,19.72,1,0,30.16,14.55,48.24,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,ezB1.csv,1807,30.12,59.99,16.64,19.32,1,0,30.13,14.37,47.69,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,ezB2.csv,1808,30.15,59.96,16.63,20.75,4,0,30.15,14.0,46.43,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,ezB3.csv,1807,30.12,60.0,16.58,19.68,0,0,30.15,15.12,50.15,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stockB1.csv,1808,30.16,59.94,16.58,20.3,4,0,30.17,17.26,57.21,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stockB2.csv,1808,30.13,60.0,16.66,20.07,3,0,30.15,15.5,51.41,60
+Rainbow Socialism NORMAL 0 AUTO,QQ ARM64 build 81,Unity,stockB3.csv,1804,30.15,59.84,16.64,20.07,6,0,30.15,16.0,53.07,60
+Rainbow Socialism NORMAL 0 AUTO,EZ alpha.3,Unity,explicit120.csv,1800,15.16,118.75,8.34,10.82,0,0,15.17,13.22,87.15,120
