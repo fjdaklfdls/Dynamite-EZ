@@ -11,7 +11,7 @@ Run the following in PowerShell from the source folder. Adjust the two local pat
 ```powershell
 python -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
-& $python -m pip install ziglang==0.13.0 lief==1.0.0 unicorn==2.1.4
+& $python -m pip install ziglang==0.13.0 lief==1.0.0 unicorn==2.1.4 UnityPy==1.25.4
 $env:DYNAMITE_DIR = 'C:\Dynamite'
 $env:LD64_LLD = 'C:\Program Files\LLVM\bin\ld64.lld.exe'
 & $python build.py
@@ -29,6 +29,8 @@ The second command generates `out/Dynamite-EZ.html`. It combines the template, E
 & $python test_scroll.py
 & $python test_repo.py
 & $python test_library.py -v
+& $python test_layout.py
+& $python test_layout_transitions.py
 foreach ($test in 'timing_test','launch_test','map_test') {
     & $python -m ziglang cc -O2 "$test.c" -o "$test.exe"
     if ($LASTEXITCODE) { throw "$test failed to compile" }
@@ -42,9 +44,10 @@ node test_patch.mjs out/Dynamite-EZ.html "$env:DYNAMITE_DIR\Dynamite_filesharing
 - `test_scroll.py` runs the compiled chart positioning method with simulated Unity field access. It checks the speed written by Custom and Practice across native speeds, song rates, scroll factors and judgment windows.
 - `test_repo.py` exercises the ZIP64 reader. An optional path to a complete repository ZIP checks the actual entries.
 - `test_library.py` uses a model of the index rules and synthetic fixtures. It checks shared audio, incomplete indexed songs, filenames and interrupted transactions. These are host tests. They cannot verify UIKit, Files providers or frame pacing.
+- The layout tests use UnityPy to check the game canvas and emulate the compiled ARM64 layout methods with simulated UIKit calls. They check 21 landscape profiles, safe areas, touch targets, switching menus, reopening grids and moving the Practice markers. Check text legibility and gestures on real devices as well.
 - The three C tests exercise timing, launch transitions, chart levels and bounds on converted note times.
 - The last command uses Node 22+ to run the offline HTML engine against the base file, reject corrupt inputs and verify the output. Supply a third, unused filename to keep a test IPA.
 
 ## Device checks
 
-Back up both apps before testing. Try selecting two entries that share audio individually and together, including with a filter hiding one. Check the exported index, XML and notes. Scan a copy missing one indexed difficulty, then add it and scan again. Test cancellation during inspection and during a large move, then check that the old index and scores are intact. Also check Practice → Custom → results → Single Play, a normal round with Practice off, and a zero-cost retry. Record the device, iOS version, chart, and precise reproduction steps. Keep account details and save files private.
+Back up both apps before testing. On an iPhone and an iPad, open Browse, visit Chart Store, go back, close Browse and repeat. Confirm that covers retain their size and that search and sorting are usable. On a compact layout, check More, Sort & filter and Files. Verify the Practice timeline and Custom results strip stay clear of the gameplay controls. Try selecting two entries that share audio individually and together, including with a filter hiding one. Check the exported index, XML and notes. Scan a copy missing one indexed difficulty, then add it and scan again. Test cancellation during inspection and during a large move, then check that the old index and scores are intact. Also check Practice → Custom → results → Single Play, a normal round with Practice off, and a zero-cost retry. Record the device, iOS version, chart, and precise reproduction steps. Keep account details and save files private.

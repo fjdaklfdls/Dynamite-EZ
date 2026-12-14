@@ -4,6 +4,7 @@ typedef unsigned long U;
 typedef struct {double x,y;} Point;
 typedef struct {double w,h;} Size;
 typedef struct {Point origin;Size size;} Rect;
+typedef struct {double top,left,bottom,right;} Insets;
 #define nil ((id)0)
 #define YES ((BOOL)1)
 #define NO ((BOOL)0)
@@ -97,6 +98,9 @@ typedef struct {double a,b,c,d,tx,ty;} Affine;
 -(long)state; -(Point)locationInView:(UIView*)view;
 @end
 @interface UIView:NSObject
+-(void)setAccessibilityLabel:(NSString*)label;
+-(void)setAccessibilityViewIsModal:(BOOL)modal;
+-(Insets)safeAreaInsets;
 -(UIView*)hitTest:(Point)p withEvent:(id)event;
 -(UIView*)viewWithTag:(long)n; -(void)setTag:(long)n; -(long)tag;
 -(void)setContentMode:(long)mode; -(void)layoutIfNeeded;
@@ -106,6 +110,7 @@ typedef struct {double a,b,c,d,tx,ty;} Affine;
 -(Rect)bounds; -(id)initWithFrame:(Rect)r; -(void)setCenter:(Point)p; -(void)setBounds:(Rect)r; -(void)setTransform:(Affine)t; -(void)setAlpha:(double)v; -(BOOL)isHidden; -(void)setFrame:(Rect)r; -(void)setAutoresizingMask:(U)mask;
 -(void)setBackgroundColor:(UIColor*)color; -(CALayer*)layer;
 -(void)setUserInteractionEnabled:(BOOL)b;
+-(BOOL)isUserInteractionEnabled;
 -(void)addSubview:(UIView*)v; -(void)bringSubviewToFront:(UIView*)v;
 -(void)removeFromSuperview; -(UIView*)superview; -(void)setHidden:(BOOL)b;
 @end
@@ -158,7 +163,6 @@ extern int strcmp(const char*,const char*);
 @interface NSIndexPath:NSObject
 -(long)item; +(NSIndexPath*)indexPathForItem:(long)item inSection:(long)section;
 @end
-typedef struct {double top,left,bottom,right;} Insets;
 @interface UICollectionViewFlowLayout:NSObject
 -(void)setItemSize:(Size)size; -(void)setMinimumLineSpacing:(double)n;
 -(void)setMinimumInteritemSpacing:(double)n; -(void)setSectionInset:(Insets)insets;
@@ -167,6 +171,7 @@ typedef struct {double top,left,bottom,right;} Insets;
 -(UIView*)contentView;
 @end
 @interface UICollectionView:UIView
+-(UICollectionViewFlowLayout*)collectionViewLayout;
 -(void)setShowsVerticalScrollIndicator:(BOOL)shown;
 -(id)initWithFrame:(Rect)rect collectionViewLayout:(UICollectionViewFlowLayout*)layout;
 -(void)setDelegate:(id)d; -(void)setDataSource:(id)d;

@@ -83,10 +83,18 @@
 -(void)showImportProgress:(NSString*)msg {
  [self hideForImport];
  importShade=strip(window,window.bounds,tint(.02,.04,.08,.91));
- double x=window.bounds.size.w/2,y=window.bounds.size.h/2;
- importStatus=label(importShade,msg,frame(x-250,y-55,500,48),22);
+ importStatus=label(importShade,msg,frame(0,0,500,48),22);
  [importStatus setTextAlignment:1];
- [self button:@"Cancel" on:importShade rect:frame(x-70,y+18,140,42) action:@selector(cancelImport:)];
+ cancelTransfer=[self button:@"Cancel" on:importShade rect:frame(0,0,140,44) action:@selector(cancelImport:)];
+ [self layoutTransfer];
+}
+-(void)layoutTransfer {
+ lastViewport=viewport(window);
+ Rect s=lastViewport.safe;
+ double width=bound(s.size.w-28,0,500);
+ [importShade setFrame:window.bounds];
+ [importStatus setFrame:frame(midX(s)-width/2,midY(s)-55,width,48)];
+ [cancelTransfer setFrame:frame(midX(s)-70,midY(s)+18,140,44)];
 }
 -(void)scanCharts:(id)sender {
  if(!wasSelecting||active||optionsOpen||installer||scanner||pendingZIP||!window.rootViewController||[self sheetVisible])return;
@@ -161,7 +169,7 @@
 -(void)cancelImport:(id)sender {
  transferNumber++;[transfer cancel];transfer=nil;
  if(outgoing)[self finishExport];
- scanner=nil;[installer clean];installer=nil;[importShade removeFromSuperview];importShade=nil;importStatus=nil;
+ scanner=nil;[installer clean];installer=nil;[importShade removeFromSuperview];importShade=nil;importStatus=nil;cancelTransfer=nil;
  lastMenu=0;
 }
 -(void)importResult:(DTInstaller*)job refreshed:(BOOL)refreshed {

@@ -73,12 +73,6 @@ static inline double resumeSample(PlayClock c,double start,double sample,double 
  if(!(sample>=0&&sample<=duration)||sample<last-.12*rate||sample>last+.25*rate)sample=last;
  return bound(sample,0,duration);
 }
-static inline double pauseScale(double width,double height){
- return bound(height/520.,.4,1);
-}
-static inline double browseScale(double width){
- return bound((width-398)/434.,.32,1);
-}
 static inline double advance(PlayClock *c,double now,double sample,double rate){
  double dt=now-c->stamp;
  if(!c->stamp||dt<=0||dt>.2){

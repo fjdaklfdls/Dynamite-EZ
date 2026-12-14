@@ -3,6 +3,7 @@
 #import "engine.h"
 
 static Rect frame(double x,double y,double w,double h){return (Rect){{x,y},{w,h}};}
+#include "adaptive.h"
 static UIColor *tint(double r,double g,double b,double a){return [UIColor colorWithRed:r green:g blue:b alpha:a];}
 static UIColor *bright(void){return tint(.91,.99,1,1);}
 static UIColor *accent(void){return tint(.47,.99,.87,1);}
@@ -42,7 +43,9 @@ static void drop(unsigned *h){if(*h)gchandle_free(*h);*h=0;}
 @end
 @implementation DTListSlider
 -(Rect)trackRectForBounds:(Rect)r {
- return frame(11,(r.size.h-6)*.5,r.size.w-22,6);
+ // Short rails on compact phones need the full travel for the thumb.
+ double inset=bound((r.size.w-90)*.25,0,11);
+ return frame(inset,(r.size.h-6)*.5,r.size.w-2*inset,6);
 }
 @end
 
@@ -89,13 +92,18 @@ static void drop(unsigned *h){if(*h)gchandle_free(*h);*h=0;}
  UILabel *importStatus;
  UIButton *browse,*defaultOrder,*titleOrder,*levelOrder,*category;
  UIView *browser;
+ UIView *gridHeader,*gridMenu,*toolsShade;
+ UIButton *gridSort,*gridFiles,*clearFilter;
+ UIButton *gridBack,*moreButton,*cancelTransfer;
+ EZViewport lastViewport,gridViewport;
+ double layoutCheckAt;
  UICollectionView *tiles;
  UISearchBar *search;
  UILabel *songCount,*emptyGrid;
  NSMutableArray *catalog,*results;
  NSCache *coverCache;
  NSString *searchText;
- double savedScroll,tileSize,lastCoverTick;
+ double savedScroll,tileSize,tileHeight,lastCoverTick;
  int browseOrder,browseCategory,selectedIndex;
  BOOL coversPending;
  UIView *window,*shade,*card,*timeline;
@@ -158,9 +166,9 @@ static DTLab *lab;
  [v addTarget:self action:sel forControlEvents:4096];[parent addSubview:v];return v;
 }
 -(UISlider*)listSlider:(UIView*)parent length:(double)length action:(SEL)sel {
- DTListSlider *v=[[DTListSlider alloc]initWithFrame:frame(0,0,length,40)];
+ DTListSlider *v=[[DTListSlider alloc]initWithFrame:frame(0,0,length,44)];
  [v setBackgroundColor:tint(.025,.05,.09,.94)];
- [v.layer setBorderWidth:1.5];[v.layer setBorderColor:[bright() CGColor]];[v.layer setCornerRadius:20];
+ [v.layer setBorderWidth:1.5];[v.layer setBorderColor:[bright() CGColor]];[v.layer setCornerRadius:22];
  [v setMinimumTrackTintColor:accent()];[v setMaximumTrackTintColor:tint(.61,.72,.82,1)];
  [v setThumbTintColor:bright()];
  [v setTransform:(Affine){0,1,-1,0,0,0}];
@@ -180,6 +188,7 @@ static DTLab *lab;
  scanButton=[self button:@"Scan & Fix" on:window rect:frame(0,0,106,36) action:@selector(scanCharts:)];
  importButton=[self button:@"Import ZIP" on:window rect:frame(0,0,124,36) action:@selector(importZIP:)];
  customButton=[self button:@"Custom" on:window rect:frame(0,0,106,36) action:@selector(openCustom:)];
+ moreButton=[self button:@"More" on:window rect:frame(0,0,80,44) action:@selector(openTools:)];
  navigation=[self listSlider:window length:220 action:@selector(scroll:)];
  [self hideSelection];
  report(@"Ready for Single Play");
@@ -187,6 +196,8 @@ static DTLab *lab;
  [display addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
 }
 -(void)hideSelection {
+ [toolsShade removeFromSuperview];toolsShade=nil;
+ [moreButton setHidden:YES];
  [toggle setHidden:YES];[navigation setHidden:YES];[sort setHidden:YES];[browse setHidden:YES];[importButton setHidden:YES];[scanButton setHidden:YES];[customButton setHidden:YES];
 }
 // A dismissed Files sheet can outlive its presentation. The weak picker is
@@ -202,6 +213,7 @@ static DTLab *lab;
 }
 -(void)showSelection {
  if(optionsOpen||active||!wasSelecting||browser||customShade||customRun||installer||scanner||pendingZIP||importShade||[self sheetVisible])return;
+ if(toolsShade)return;
  // Keep the Unity window during Files and keyboard window transitions.
  if(!window.rootViewController.viewIfLoaded.window){
   UIView *current=[[UIApplication sharedApplication] keyWindow];
@@ -213,29 +225,74 @@ static DTLab *lab;
  if(scanButton.superview!=window)[window addSubview:scanButton];
  if(importButton.superview!=window)[window addSubview:importButton];
  if(customButton.superview!=window)[window addSubview:customButton];
+ if(moreButton.superview!=window)[window addSubview:moreButton];
  if(navigation.superview!=window)[window addSubview:navigation];
- if(toggle.isHidden){
-  [window bringSubviewToFront:toggle];[window bringSubviewToFront:sort];[window bringSubviewToFront:navigation];[window bringSubviewToFront:browse];
-  [window bringSubviewToFront:importButton];[window bringSubviewToFront:scanButton];[window bringSubviewToFront:customButton];
+ EZViewport v=viewport(window);
+ SongMenu layout=songMenu(v);
+ UIButton *buttons[]={sort,browse,customButton,toggle,importButton,scanButton,moreButton};
+ BOOL changedLayout=navigation.isHidden||!sameFrame(lastViewport.safe,v.safe)||!sameFrame(lastViewport.game,v.game);
+ if(changedLayout){
+  for(int i=0;i<7;i++){
+   UIButton *button=buttons[i];Rect r=i==6?layout.more:layout.buttons[i];
+   [button setHidden:r.size.w==0];if(!r.size.w)continue;
+   [window bringSubviewToFront:button];[button setFrame:r];[button.layer setCornerRadius:22];
+   double size=layout.fit==FullMenu?bound(v.game.size.w/75,14,17):bound(r.size.w/5.5,13,15);
+   [button.titleLabel setFont:[UIFont systemFontOfSize:size weight:.55]];
+  }
+  [window bringSubviewToFront:navigation];
+  positionTrack(navigation,layout.slider);[navigation setHidden:NO];
+  lastViewport=v;
  }
- double w=window.bounds.size.w,h=window.bounds.size.h;
- double scale=bound(w/1194,.45,1.2);
- // Sit slightly above the Filter row to clear the song and option hit areas.
- double filterY=.218*h;
- UIButton *buttons[]={sort,browse,customButton,toggle,importButton,scanButton};
- double widths[]={108,84,92,123,106,105},unit=w/1194,x=.45*w;
- for(int i=0;i<6;i++){
-  [buttons[i] setFrame:frame(x,filterY-19*scale,widths[i]*unit,38*scale)];
-  [buttons[i].layer setCornerRadius:19*scale];
-  [buttons[i].titleLabel setAdjustsFontSizeToFitWidth:YES];
-  if(toggle.isHidden)[buttons[i].titleLabel setFont:[UIFont systemFontOfSize:bound(16*scale,11,18) weight:.55]];
-  x+=(widths[i]+6)*unit;
+ if(layout.fit!=FullMenu){
+  title(moreButton,layout.fit==ShortMenu&&armed?@"Practice ON …":@"More");
+  [moreButton setBackgroundColor:layout.fit==ShortMenu&&armed?tint(.03,.44,.39,.96):bar()];
  }
- [navigation setBounds:frame(0,0,.36*h,40)];[navigation setCenter:(Point){.524*w,.568*h}];
- [toggle setHidden:NO];[navigation setHidden:NO];[sort setHidden:NO];[browse setHidden:NO];[importButton setHidden:NO];[scanButton setHidden:NO];[customButton setHidden:NO];
- title(toggle,armed?@"Practice  ON":@"Practice  OFF");
+ title(toggle,armed?@"Practice ON":@"Practice OFF");
  [toggle setBackgroundColor:armed?tint(.03,.44,.39,.96):bar()];
- title(sort,ordering>0?@"Level ↑":ordering<0?@"Level ↓":@"Difficulty ↕");
+ title(sort,ordering>0?@"Level ↑":ordering<0?@"Level ↓":layout.fit==FullMenu?@"Difficulty ↕":@"Level ↕");
+}
+// Keep the additional actions in the same window as Single Play. Dismiss
+// this layer before handing control to Files, an alert, or a game screen.
+-(void)openTools:(id)sender {
+ if(toolsShade||!wasSelecting||optionsOpen||active||customShade||customRun||browser||installer||scanner||pendingZIP||importShade||[self sheetVisible])return;
+ EZViewport v=viewport(window);SongMenu m=songMenu(v);
+ if(m.fit==FullMenu)return;
+ [self hideSelection];lastViewport=v;
+ Rect s=v.safe;BOOL shortRow=m.fit==ShortMenu;
+ double w=bound(s.size.w-28,0,422),h=shortRow?220:116;
+ toolsShade=strip(window,window.bounds,tint(.01,.02,.04,.63));
+ UIView *panel=strip(toolsShade,frame(midX(s)-w/2,midY(s)-h/2,w,h),tint(.045,.07,.11,.99));
+ [panel.layer setCornerRadius:20];[panel.layer setBorderWidth:1];
+ [panel.layer setBorderColor:[tint(.55,.78,.86,.72)CGColor]];
+ UILabel *name=label(panel,@"Single Play",frame(18,8,w-134,44),20);
+ [name setTextColor:accent()];
+ [self button:@"Close" on:panel rect:frame(w-102,8,88,44) action:@selector(closeTools:)];
+ NSString *items[]={ordering>0?@"Level ↑":ordering<0?@"Level ↓":@"Difficulty ↕",armed?@"Practice ON":@"Practice OFF",
+                    @"Custom",@"Import ZIP",@"Scan & Fix"};
+ for(int i=shortRow?0:3;i<5;i++){
+  int n=shortRow?i:i-3;
+  double width=(w-36)/2;
+  Rect r=frame(14+(n%2)*(width+8),60+(n/2)*52,(shortRow&&i==4)?w-28:width,44);
+  UIButton *btn=[self button:items[i] on:panel rect:r action:@selector(toolAction:)];
+  [btn setTag:i+1];
+  if(i==1&&armed)[btn setBackgroundColor:tint(.03,.44,.39,.96)];
+ }
+}
+-(void)closeTools:(id)sender {
+ [toolsShade removeFromSuperview];toolsShade=nil;
+ [self showSelection];
+}
+-(void)toolAction:(UIButton*)button {
+ if(!toolsShade)return;
+ long item=button.tag;
+ [self closeTools:nil];
+ switch(item){
+  case 1:[self sort:nil];break;
+  case 2:[self arm:nil];break;
+  case 3:[self openCustom:nil];break;
+  case 4:[self importZIP:nil];break;
+  case 5:[self scanCharts:nil];break;
+ }
 }
 -(void)remember:(Obj)v {
  selectedTier=nil;selectedDifficulty=number(v,"<DifficultyIndex>k__BackingField");
@@ -369,43 +426,52 @@ static DTLab *lab;
 }
 -(void)showPause {
  if(shade)return;
- double w=window.bounds.size.w,h=window.bounds.size.h;
+ EZViewport v=viewport(window);lastViewport=v;
+ Rect safe=v.safe;
+ double w=safe.size.w,h=safe.size.h;
  shade=[[DTPauseShade alloc]initWithFrame:window.bounds];[window addSubview:shade];
- double fit=pauseScale(w,h);
- if(fit<1){
-  w/=fit;h/=fit;
-  [shade setBounds:frame(0,0,w,h)];[shade setTransform:(Affine){fit,0,0,fit,0,0}];
- }
  [shade setBackgroundColor:tint(.01,.02,.04,.08)];
- double width=bound(w*.37,414,458),height=260;
- if(width>w-24)width=w-24;
- double margin=16,edge=14,inner=width-2*edge;
- card=strip(shade,frame(w-width-margin,margin,width,height),tint(.035,.052,.08,.88));
+ // Reserve the game's center Continue icon even with asymmetric insets.
+ // Short windows put the scrubber beside the panel, never below the home edge.
+ BOOL compact=h<550||w<910;
+ double margin=compact?8:16,edge=compact?8:14;
+ double limit=endX(safe)-margin-midX(v.game)-v.game.size.w*.027;
+ double width=bound(compact?w*.45:w*.37,0,compact?390:458);
+ width=bound(width,0,limit);
+ double height=compact?276:286,inner=width-2*edge;
+ double cardX=endX(safe)-margin-width,cardY=safe.origin.y+margin;
+ card=strip(shade,frame(cardX,cardY,width,height),tint(.035,.052,.08,.88));
  [card.layer setCornerRadius:16];
- heading=label(card,@"PRACTICE",frame(edge,5,inner-218,36),15);[heading setTextColor:accent()];
- practiceJudge=[self button:@"" on:card rect:frame(width-edge-210,6,124,34) action:@selector(switchPracticeJudge:)];
- [self button:@"Exit" on:card rect:frame(width-edge-76,6,76,34) action:@selector(exit:)];
- double x=edge+114,track=inner-114-126;
- rateLabel=label(card,@"",frame(edge,43,108,42),14);
- speedLabel=label(card,@"",frame(edge,85,108,42),14);
- windowLabel=label(card,@"",frame(edge,127,108,42),14);
- rateSlider=[self slider:card rect:frame(x,43,track,42) low:.5 high:2 action:@selector(change:)];
- flowSlider=[self slider:card rect:frame(x,85,track,42) low:.25 high:4 action:@selector(change:)];
- judgeSlider=[self slider:card rect:frame(x,127,track,42) low:.25 high:2 action:@selector(change:)];
- double right=width-edge-116;
- [self button:@"Reset rates" on:card rect:frame(right,46,116,36) action:@selector(reset:)];
- flowLock=[self button:@"" on:card rect:frame(right,88,116,36) action:@selector(flowMode:)];
- winLock=[self button:@"" on:card rect:frame(right,130,116,36) action:@selector(windowMode:)];
- details=label(card,@"",frame(edge,169,inner,30),13);[details setTextColor:accent()];
- [self button:@"Restart" on:card rect:frame(edge,204,inner*.32,44) action:@selector(restart:)];
- mainAction=[self button:@"Start" on:card rect:frame(edge+inner*.34,204,inner*.66,44) action:@selector(resume:)];
+ double exitWidth=compact?55:76,ruleWidth=compact?92:124;
+ double right=width-edge-exitWidth;
+ heading=label(card,@"PRACTICE",frame(edge,6,right-ruleWidth-12-edge,44),compact?13:15);[heading setTextColor:accent()];
+ practiceJudge=[self button:@"" on:card rect:frame(right-ruleWidth-6,6,ruleWidth,44) action:@selector(switchPracticeJudge:)];
+ [self button:@"Exit" on:card rect:frame(right,6,exitWidth,44) action:@selector(exit:)];
+ double keyWidth=compact?bound(inner*.32,80,105):114;
+ double modeWidth=compact?bound(inner*.34,82,106):116;
+ double x=edge+keyWidth+4,track=inner-keyWidth-modeWidth-10;
+ right=width-edge-modeWidth;
+ double font=compact?13:14;
+ rateLabel=label(card,@"",frame(edge,54,keyWidth,44),font);
+ speedLabel=label(card,@"",frame(edge,102,keyWidth,44),font);
+ windowLabel=label(card,@"",frame(edge,150,keyWidth,44),font);
+ rateSlider=[self slider:card rect:frame(x,54,track,44) low:.5 high:2 action:@selector(change:)];
+ flowSlider=[self slider:card rect:frame(x,102,track,44) low:.25 high:4 action:@selector(change:)];
+ judgeSlider=[self slider:card rect:frame(x,150,track,44) low:.25 high:2 action:@selector(change:)];
+ [self button:@"Reset rates" on:card rect:frame(right,54,modeWidth,44) action:@selector(reset:)];
+ flowLock=[self button:@"" on:card rect:frame(right,102,modeWidth,44) action:@selector(flowMode:)];
+ winLock=[self button:@"" on:card rect:frame(right,150,modeWidth,44) action:@selector(windowMode:)];
+ details=label(card,@"",frame(edge,195,inner,height-250),13);[details setTextColor:accent()];
+ [self button:@"Restart" on:card rect:frame(edge,height-52,inner*.32,44) action:@selector(restart:)];
+ mainAction=[self button:@"Start" on:card rect:frame(edge+inner*.34,height-52,inner*.66,44) action:@selector(resume:)];
  [mainAction setBackgroundColor:tint(.01,.43,.39,1)];
 
- // The playhead and both endpoints share one full-song scale. Their
- // thumb centers are 44 pt apart vertically, including on very short loops.
- double mid=bound(h*.52,margin+height+118,h-130);
- trackWidth=bound(w*.72,360,w-80);
- timeline=[[UIView alloc]initWithFrame:frame((w-trackWidth)/2-26,mid-66,trackWidth+52,132)];
+ // The visible scale and the gesture math use the same 3 x 44 pt rows.
+ double span=compact?cardX-safe.origin.x-margin*2:w;
+ double center=compact?safe.origin.x+margin+span/2:midX(safe);
+ double mid=safe.origin.y+(compact?bound(h*.5,114,h-155):bound(h*.52,margin+height+113,h-126));
+ trackWidth=compact?span-52:bound(w*.72,360,w-80);
+ timeline=[[UIView alloc]initWithFrame:frame(center-trackWidth/2-26,mid-66,trackWidth+52,132)];
  [shade addSubview:timeline];
  strip(timeline,frame(26,48,trackWidth,36),tint(.78,.82,.86,.5));
  selectedSpan=strip(timeline,frame(0,0,0,0),tint(.98,1,1,.88));
@@ -415,13 +481,15 @@ static DTLab *lab;
  aKnob=knob(timeline,blue,@"A");bKnob=knob(timeline,red,@"B");cursorKnob=knob(timeline,green,nil);
  UILongPressGestureRecognizer *touch=[[UILongPressGestureRecognizer alloc]initWithTarget:self action:@selector(trackTouch:)];
  [touch setMinimumPressDuration:0];[timeline addGestureRecognizer:touch];
- timeLabel=readout(shade,frame(w/2-95,mid-107,190,36),18,bright());
- timeActions=[[UIView alloc]initWithFrame:frame(w/2-234,mid+73,468,42)];[shade addSubview:timeActions];
- [self button:@"−5 s" on:timeActions rect:frame(0,0,58,42) action:@selector(earlier:)];
- aLabel=readout(timeActions,frame(66,0,128,42),14,tint(.40,.75,1,1));
- bLabel=readout(timeActions,frame(202,0,128,42),14,tint(1,.52,.52,1));
- [self button:@"+5 s" on:timeActions rect:frame(338,0,58,42) action:@selector(later:)];
- [self button:@"Clear" on:timeActions rect:frame(404,0,64,42) action:@selector(clear:)];
+ timeLabel=readout(shade,frame(center-95,mid-107,190,36),18,bright());
+ double row=compact?span:468,half=(row-8)/2;
+ timeActions=[[UIView alloc]initWithFrame:frame(center-row/2,mid+73,row,compact?74:44)];[shade addSubview:timeActions];
+ double third=(row-12)/3;
+ [self button:@"−5 s" on:timeActions rect:compact?frame(0,30,third,44):frame(0,0,58,44) action:@selector(earlier:)];
+ aLabel=readout(timeActions,compact?frame(0,0,half,26):frame(66,0,128,44),14,tint(.40,.75,1,1));
+ bLabel=readout(timeActions,compact?frame(half+8,0,half,26):frame(202,0,128,44),14,tint(1,.52,.52,1));
+ [self button:@"+5 s" on:timeActions rect:compact?frame(third+6,30,third,44):frame(338,0,58,44) action:@selector(later:)];
+ [self button:@"Clear" on:timeActions rect:compact?frame(2*third+12,30,third,44):frame(404,0,64,44) action:@selector(clear:)];
  [self refresh];
 }
 -(void)updateTime {
@@ -440,11 +508,12 @@ static DTLab *lab;
  title(mainAction,outsideLoop(range)?(firstStart?@"Start at A":@"Resume at A"):(firstStart?@"Start practice":@"Resume"));
 }
 -(void)refresh {
- [heading setText:[NSString stringWithFormat:@"PRACTICE    /    %@",songName?:@"Single Play"]];
+ BOOL compact=card.bounds.size.w<400;
+ [heading setText:compact?@"PRACTICE":[NSString stringWithFormat:@"PRACTICE    /    %@",songName?:@"Single Play"]];
  [self updateTime];
  [rateSlider setValue:settings.rate];[judgeSlider setValue:settings.window];[flowSlider setValue:settings.flow];
  [rateLabel setText:[NSString stringWithFormat:@"Music   %.2f×",settings.rate]];
- [windowLabel setText:[NSString stringWithFormat:@"Judgment   %.0f%%",settings.window*100]];
+ [windowLabel setText:[NSString stringWithFormat:compact?@"Window %.0f%%":@"Judgment   %.0f%%",settings.window*100]];
  [speedLabel setText:[NSString stringWithFormat:@"Flow   %.2f×",settings.flow]];
  title(winLock,settings.lockWindow?@"Keep timing  ✓":@"Song timing");
  title(flowLock,settings.lockFlow?@"Keep flow  ✓":@"Follow music");
@@ -454,7 +523,7 @@ static DTLab *lab;
  Cutoffs c=cutoffs(settings.dynamix,chartBPM,chartTier);
  title(practiceJudge,settings.dynamix?@"Dynamix ⇄":@"Dynamite ⇄");
  [practiceJudge setTitleColor:settings.dynamix?accent():bright() forState:0];
- [details setText:[NSString stringWithFormat:@"Perfect ±%.0f ms    Good ±%.0f ms    Flow %.2f×    •    Unscored",c.perfect*m.realWindow,c.good*m.realWindow,m.velocity]];
+ [details setText:[NSString stringWithFormat:compact?@"Perfect ±%.0f ms  ·  Good ±%.0f ms  ·  Flow %.2f×":@"Perfect ±%.0f ms    Good ±%.0f ms    Flow %.2f×    •    Unscored",c.perfect*m.realWindow,c.good*m.realWindow,m.velocity]];
 }
 -(void)change:(UISlider*)s {
  changed=YES;
@@ -477,8 +546,10 @@ static DTLab *lab;
 -(void)earlier:(id)b {[self stepBy:-5];}
 -(void)later:(id)b {[self stepBy:5];}
 -(void)clear:(id)b {range.a=0;range.b=range.duration;[self updateTime];}
--(void)restart:(id)b {range.cursor=range.a;changed=YES;[self resume:b];}
-
+-(void)restart:(id)b {
+ if(!active||!editing||scrubbing)return;
+ range.cursor=range.a;changed=YES;[self resume:b];
+}
 
 -(void)setClock:(double)t {
  float current=gameClock(map,t*1000,offset,delay,localOffset);
@@ -781,8 +852,38 @@ static DTLab *lab;
  [self pauseAt:0 first:YES];
  report([NSString stringWithFormat:@"Native practice ready: %d notes, %.1f seconds",n,audio.duration]);
 }
+// The window may get its final insets after the first view is attached.
+// Only relayout an open overlay when its geometry changes. Single Play
+// and results already reconcile their positions during scene polling.
+-(void)resizeOverlays {
+ EZViewport v=viewport(window);
+ if(v.safe.size.w<500||v.safe.size.h<284||v.safe.size.w<v.safe.size.h)return;
+ if(browser&&!importShade&&(!sameFrame(gridViewport.safe,v.safe)||!sameFrame(gridViewport.game,v.game))){
+  double length=tiles.contentSize.h-tiles.bounds.size.h;
+  double fraction=length>0?bound(tiles.contentOffset.y/length,0,1):0;
+  [self layoutGrid];[tiles reloadData];[tiles layoutIfNeeded];
+  length=tiles.contentSize.h-tiles.bounds.size.h;
+  [tiles setContentOffset:(Point){0,length>0?fraction*length:0}];
+  [self scrollViewDidScroll:tiles];coversPending=YES;
+ }
+ if(sameFrame(lastViewport.safe,v.safe)&&sameFrame(lastViewport.game,v.game))return;
+ if(importShade)[self layoutTransfer];
+ else if(toolsShade){
+  [self hideSelection];
+  if(songMenu(v).fit==FullMenu)[self showSelection];else [self openTools:nil];
+ }
+ else if(customShade){
+  BOOL canStart=[customStart isUserInteractionEnabled];
+  [customShade removeFromSuperview];[self presentCustom:canStart];
+ }else if(shade&&editing&&!scrubbing){
+  [shade removeFromSuperview];shade=nil;[self showPause];
+ }
+}
 -(void)tick:(CADisplayLink*)link {
  double now=link.timestamp;
+ if((browser||shade||customShade||toolsShade||importShade)&&now>=layoutCheckAt){
+  layoutCheckAt=now+.12;[self resizeOverlays];
+ }
  if(!active&&wasSelecting&&!practiceFlag)protectAttempt(NO);
  if(practiceFlag){
   if(!wasSelecting||active){practiceFlag[1]=0;nextOrderAt=0;}

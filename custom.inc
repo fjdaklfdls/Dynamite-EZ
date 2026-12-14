@@ -30,40 +30,47 @@
  [self remember:view];
  customSongPath=audioPath;
  [self hideSelection];[window endEditing:YES];
- double w=window.bounds.size.w,h=window.bounds.size.h;
- double width=bound(w-36,0,614),height=414,pad=24,inside=width-2*pad;
+ [self presentCustom:song(view)!=0];
+}
+-(void)presentCustom:(BOOL)canStart {
+ EZViewport v=viewport(window);lastViewport=v;
+ Rect safe=v.safe;
+ double height=bound(safe.size.h-16,0,414),width=bound(safe.size.w-24,0,614);
+ BOOL compact=height<390;
+ double pad=compact?14:24,inside=width-2*pad;
  customShade=strip(window,window.bounds,tint(.01,.02,.04,.62));
- UIView *panel=strip(customShade,frame((w-width)/2,(h-height)/2,width,height),tint(.045,.07,.11,.985));
- if(h<height+20){double m=(h-20)/height;[panel setTransform:(Affine){m,0,0,m,0,0}];}
+ UIView *panel=strip(customShade,frame(midX(safe)-width/2,midY(safe)-height/2,width,height),tint(.045,.07,.11,.985));
  [panel.layer setCornerRadius:22];[panel.layer setBorderWidth:1.5];[panel.layer setBorderColor:[tint(.63,.83,.91,.65) CGColor]];
- label(panel,@"Custom mode",frame(pad,14,inside-108,36),25);
- [self button:@"Exit" on:panel rect:frame(width-pad-88,17,88,40) action:@selector(closeCustom:)];
+ label(panel,@"Custom mode",frame(pad,compact?3:14,inside-108,compact?25:34),compact?20:25);
+ [self button:@"Exit" on:panel rect:frame(width-pad-88,compact?6:17,88,44) action:@selector(closeCustom:)];
  NSString *name=songName.length?[NSString stringWithFormat:@"%@    %@",songName,selectedTier?:@""]:@"Select a song in Single Play before starting.";
- UILabel *sub=label(panel,name,frame(pad,49,inside-96,26),15);[sub setTextColor:accent()];
- strip(panel,frame(pad,84,inside,1),tint(.6,.8,.9,.38));
+ UILabel *sub=label(panel,name,frame(pad,compact?28:49,inside-96,compact?21:26),compact?14:15);[sub setTextColor:accent()];
+ double first=compact?54:94,footer=height-(compact?52:65),step=bound((footer-first-18)/4,44,54);
+ strip(panel,frame(pad,first-(compact?3:10),inside,1),tint(.6,.8,.9,.38));
  NSString *names[]={@"Song speed",@"Scroll factor",@"Window"};
  for(int i=0;i<3;i++){
-  double y=94+i*54;
-  label(panel,names[i],frame(pad,y,115,42),16);
-  UILabel *v=readout(panel,frame(pad+120,y+3,74,36),16,accent());
-  UISlider *s=[self slider:panel rect:frame(pad+207,y,inside-310,42) low:i?.25:.5 high:i==1?4:2 action:@selector(customValue:)];
+  double y=first+i*step;
+  label(panel,names[i],frame(pad,y,115,44),16);
+  UILabel *value=readout(panel,frame(pad+120,y+4,74,36),16,accent());
+  UISlider *s=[self slider:panel rect:frame(pad+207,y,inside-310,44) low:i?.25:.5 high:i==1?4:2 action:@selector(customValue:)];
   [s setMaximumTrackTintColor:tint(.37,.49,.59,1)];
   for(int j=0;j<2;j++){
-   UIButton *b=[self button:j?@"+":@"−" on:panel rect:frame(width-pad-90+j*48,y,42,42) action:@selector(customNudge:)];
+   UIButton *b=[self button:j?@"+":@"−" on:panel rect:frame(width-pad-92+j*48,y,44,44) action:@selector(customNudge:)];
    [b setTag:i*2+j];
   }
-  if(i==0){customRate=s;customRateText=v;}
-  else if(i==1){customFlow=s;customFlowText=v;}
-  else{customWindow=s;customWindowText=v;}
+  if(i==0){customRate=s;customRateText=value;}
+  else if(i==1){customFlow=s;customFlowText=value;}
+  else{customWindow=s;customWindowText=value;}
  }
- label(panel,@"Judgment",frame(pad,256,115,42),16);
- customJudge=[self button:@"" on:panel rect:frame(pad+120,256,inside-120,42) action:@selector(customRule:)];
- UILabel *hint=label(panel,@"Results are not saved.",frame(pad,305,inside,35),15);
+ double ruleY=first+3*step;
+ label(panel,@"Judgment",frame(pad,ruleY,115,44),16);
+ customJudge=[self button:@"" on:panel rect:frame(pad+120,ruleY,inside-120,44) action:@selector(customRule:)];
+ UILabel *hint=label(panel,@"Results are not saved.",frame(pad,ruleY+44,inside,footer-ruleY-44),compact?13:15);
  [hint setTextColor:tint(.77,.86,.91,1)];
- [self button:@"Reset" on:panel rect:frame(pad,349,130,46) action:@selector(customReset:)];
- customStart=[self button:@"Start" on:panel rect:frame(pad+144,349,inside-144,46) action:@selector(startCustom:)];
+ [self button:@"Reset" on:panel rect:frame(pad,footer,130,44) action:@selector(customReset:)];
+ customStart=[self button:@"Start" on:panel rect:frame(pad+144,footer,inside-144,44) action:@selector(startCustom:)];
  [customStart setBackgroundColor:tint(.015,.43,.38,1)];
- if(!song(view)){[customStart setUserInteractionEnabled:NO];[customStart setAlpha:.4];}
+ if(!canStart){[customStart setUserInteractionEnabled:NO];[customStart setAlpha:.4];}
  [self updateCustom];
 }
 -(void)closeCustom:(id)sender {
@@ -151,18 +158,27 @@
   if(resultStrip){[resultStrip removeFromSuperview];resultStrip=nil;}
   return;
  }
- if(resultStrip||!customLoaded)return;
- // Single Play renders its result in a centered 16:9 frame. Use the top
- // margin on iPad, and never take touches away from the original controls.
- double w=window.bounds.size.w,h=window.bounds.size.h,width=bound(w-24,0,694);
- double y=bound(((h-w*9/16)*.5-54)/2,5,32);
- resultStrip=strip(window,frame((w-width)*.5,y,width,54),tint(.015,.033,.061,.94));
- [resultStrip setUserInteractionEnabled:NO];[resultStrip.layer setCornerRadius:12];
+ if(!customLoaded)return;
+ EZViewport v=viewport(window);
+ if(resultStrip&&sameFrame(lastViewport.safe,v.safe)&&sameFrame(lastViewport.game,v.game))return;
+ [resultStrip removeFromSuperview];lastViewport=v;
+ // Letterboxed tablets have room for two lines above the game. Else use
+ // the open band below the profile and counters, above the song title.
+ double space=v.game.origin.y-v.safe.origin.y;
+ BOOL compact=space<64;
+ double width=bound(v.safe.size.w-20,0,compact?790:694);
+ double height=compact?bound(.023*v.game.size.w,0,24):54;
+ double y=compact?v.game.origin.y+.082*v.game.size.w-height/2:v.safe.origin.y+(space-height)/2;
+ resultStrip=strip(window,frame(midX(v.safe)-width/2,y,width,height),tint(.015,.033,.061,.94));
+ [resultStrip setUserInteractionEnabled:NO];[resultStrip.layer setCornerRadius:compact?height*.4:12];
  [resultStrip.layer setBorderColor:[tint(.46,.94,.84,.8) CGColor]];[resultStrip.layer setBorderWidth:1];
- UILabel *line=label(resultStrip,resultText,frame(12,3,width-24,25),16);
+ NSString *text=compact?[[resultText stringByReplacingOccurrencesOfString:@"    ·    " withString:@" · "]stringByAppendingString:@"   |   Results are not saved."]:resultText;
+ UILabel *line=label(resultStrip,text,frame(8,compact?0:3,width-16,compact?height:25),compact?bound(height*.77,0,15):16);
  [line setTextColor:accent()];[line setTextAlignment:1];
- UILabel *reminder=label(resultStrip,@"Results are not saved.",frame(12,27,width-24,23),14);
- [reminder setTextAlignment:1];
+ if(!compact){
+  UILabel *reminder=label(resultStrip,@"Results are not saved.",frame(12,28,width-24,23),14);
+  [reminder setTextAlignment:1];
+ }
  report(@"Custom results scene loaded · score protected");
 }
 -(void)openCustomResults {

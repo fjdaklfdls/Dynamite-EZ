@@ -1,22 +1,15 @@
 // Local browsing, multi-select and the read-only GitHub catalog share
 // a recycled grid. Search, sort and scroll are independent of the store.
 -(void)libraryControls {
- [gridTitle setText:inStore?@"Chart Store":selections?@"Export":@"Browse"];
- [gridTitle setFrame:inStore?frame(132,5,121,30):frame(132,12,121,44)];
- [storeSource setHidden:!inStore];
- [songCount setFrame:frame(257,inStore?5:12,window.bounds.size.w*.52-260,inStore?30:44)];
- [gridImport setHidden:inStore||selections];[gridScan setHidden:inStore||selections];
- [coverButton setHidden:!inStore];title(coverButton,coversOff?@"Covers OFF":@"Covers ON");
+ title(coverButton,coversOff?@"Covers OFF":@"Covers ON");
  [coverButton setBackgroundColor:coversOff?bar():tint(.02,.40,.36,1)];
- [storeButton setHidden:selections!=nil];
  title(storeButton,inStore?@"My Library":@"Chart Store");
- [exportButton setHidden:inStore];
  if(selections){
   title(exportButton,[NSString stringWithFormat:@"Save ZIP (%lu)",selections.count]);
   [songCount setText:[NSString stringWithFormat:@"%lu selected",selections.count]];
  }else title(exportButton,@"Export");
  [exportButton setBackgroundColor:selections?tint(.02,.40,.36,1):bar()];
- [storeButton setBackgroundColor:inStore?tint(.02,.40,.36,1):bar()];
+ [self layoutGrid];
  [emptyGrid setText:inStore&&browseCategory==1?@"No missing songs match this search":@"No matching songs"];
 }
 -(void)restoreLibraryState {
@@ -194,7 +187,7 @@
    [self performSelector:@selector(writeExport:) withObject:job afterDelay:.012];return;
   }
  }
- [importShade removeFromSuperview];importShade=nil;importStatus=nil;
+ [importShade removeFromSuperview];importShade=nil;importStatus=nil;cancelTransfer=nil;
  [self hideForImport];[picker setDelegate:nil];exportingZIP=YES;
  UIDocumentPickerViewController *sheet=[[UIDocumentPickerViewController alloc]initForExportingURLs:job->urls asCopy:YES];
  picker=sheet;[sheet setDelegate:self];
