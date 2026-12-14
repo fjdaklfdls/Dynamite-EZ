@@ -2,6 +2,8 @@
 
 《Dynamite》的非官方修改版，支持分段练习、整曲变速、封面选曲和曲库迁移。
 
+注：目前所有版本均为测试版，随时可能更新，也没有经过足够的测试。发上来只是因为有人想提前试试。
+
 [English](README.en.md) · [反馈问题](https://github.com/fjdaklfdls/Dynamite-EZ/issues) · [构建与测试](BUILD.md)
 
 | 平台 | 下载 | 版本与要求 |
