@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Dynamite EZ</string>
+    <string name="game_view_content_description">Dynamite game</string>
+    <style name="EZ" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#56EDD4</item>
+    </style>
+</resources>
