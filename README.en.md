@@ -6,8 +6,8 @@ An unofficial modification of Dynamite for Android, iPhone and iPad. Loop a few 
 
 | Platform | Download | Release and requirements |
 | --- | --- | --- |
+| iPhone / iPad | [**Download iOS v1.2.0 IPA**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ.ipa) | [Release notes and checksums](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/v1.2.0) · iOS / iPadOS 14+ |
 | Android | [**Download ARM64 APK**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/Dynamite-EZ-Android-arm64.apk) | [1.1.0-alpha.6 prerelease](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/android-v1.1.0-alpha.6) · Android 8.0+ · OpenGL ES 3.0 |
-| iPhone / iPad | [**Download IPA**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ.ipa) | [Stable iOS release and checksums](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest) · iOS / iPadOS 14+ |
 
 ## Android
 
@@ -18,6 +18,12 @@ An unofficial modification of Dynamite for Android, iPhone and iPad. Loop a few 
 [Android guide and migration](android/README.md) · [Test report](android/TESTING.md) · [Android source](android/) · [APK checksums](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/SHA256SUMS.txt)
 
 ## iPhone and iPad
+
+[iOS 1.2.0 source](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ-iOS-source.zip) · [Release notes](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/v1.2.0)
+
+Only the tutorial is bundled. There is no Dynamix chart pack. Download songs individually or import your own. In **Browse**, filter by source or star a favorite. **Single Play → Width** adjusts note width and touch areas together (0.10×–2.00×). On compact screens, look under **More**.
+
+Turn off **Keep pitch** separately in Practice or Custom to let pitch follow song speed. Optional **Auto Offset** analyzes local charts in batches and saves the results. It applies low-confidence estimates too. You can choose 0 ms for any difficulty.
 
 ### Install
 
@@ -32,7 +38,7 @@ An unofficial modification of Dynamite for Android, iPhone and iPad. Loop a few 
 
 Skip this if you downloaded the ready-built IPA.
 
-1. Extract [Dynamite-EZ-Patch.zip](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip) on a computer. Open **Dynamite-EZ.html** in a current Chrome or Edge and select English.
+1. Extract [Dynamite-EZ-Patch.zip](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ-Patch.zip) on a computer. Open **Dynamite-EZ.html** in a current Chrome or Edge and select English.
 2. Choose your unchanged **Dynamite_filesharing.ipa** from [EDTA-gif’s build 59 release](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable). Click **Build EZ IPA**, then **Save Dynamite-EZ.ipa**. Everything runs locally. The tool verifies both files.
 3. Sign and install the saved IPA as described above.
 
@@ -58,7 +64,7 @@ The native list keeps the selected song when you change difficulty order. Sort B
 
 ### Custom mode
 
-Select the song and difficulty in Single Play, then tap **Custom**. Adjust song speed (0.50×–2.00×), Scroll factor (0.25×–4.00×), judgment rules and timing window (25–200%). Scroll factor multiplies your Single Play speed. At 1.00× you keep your usual speed. The scroll and window settings are independent of song speed. Exit closes the settings. Start plays the full chart with the game's pause and continue controls. The original result screen shows the score, grade, judgment counts, performance graph and Back and Retry controls. The result strip shows all four settings, with the resulting scroll speed after the arrow. The setup window and result screen both say “Results are not saved.” If the native selection screen stays open during launch, choose Keep waiting while the chart loads. Use Cancel Custom only if you cancelled the game's launch.
+Select the song and difficulty in Single Play, then tap **Custom**. Adjust song speed (0.25×–2.00×), Scroll factor (0.25×–4.00×), judgment rules and timing window (25–200%). Scroll factor multiplies your Single Play speed. At 1.00× you keep your usual speed. The scroll and window settings are independent of song speed. Exit closes the settings. Start plays the full chart with the game's pause and continue controls. The original result screen shows the score, grade, judgment counts, performance graph and Back and Retry controls. The result strip shows all four settings, with the resulting scroll speed after the arrow. The setup window and result screen both say “Results are not saved.” If the native selection screen stays open during launch, choose Keep waiting while the chart loads. Use Cancel Custom only if you cancelled the game's launch.
 
 If audio stops or remains stuck while starting, resume from the pause controls. EZ keeps the last valid chart position when the decoder resets. Interruption recovery preserves the attempt’s judgments. Manually seeking in Practice still starts a new attempt.
 
@@ -95,7 +101,9 @@ Open **Browse → Export** or **Browse → Files → Export**. Then tap one or m
 
 #### Chart Store
 
-**Browse → Chart Store** searches a bundled snapshot of the [EDTA-gif chart archive](https://github.com/EDTA-gif/dynamite-charts-repository/tree/00f957944b3c1a8187f240f50968443247beaa88/Charts) with 1,510 songs and 2,136 charts. Search by title, musician or charter and filter by installation status. An installed badge means the original ID is already indexed. Tap an available song and confirm the size to download all of its difficulties from GitHub. EZ checks the size and SHA-256 of every file before adding the song as unranked. Back returns to your previous library view. The catalog works offline. **Covers ON** uses available local artwork and fetches missing covers for visible cards from raw.githubusercontent.com. Verified thumbnails stay in a limited memory cache. Tap **Covers OFF** to stop image requests and show artist and charter labels. If the network is unavailable, the labels still work.
+**Browse → Chart Store** lists 1,790 songs. The [EDTA-gif archive](https://github.com/EDTA-gif/dynamite-charts-repository/tree/00f957944b3c1a8187f240f50968443247beaa88/Charts) provides 1,510 songs with 2,136 charts. The [Extras collection](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/charts-v1) provides 280 more listings with 377 difficulty entries. Only the stock tutorial ships with the player.
+
+The catalog works offline. **Covers ON** loads local art or downloads missing previews for visible cards. **Covers OFF** shows artist and charter labels. Confirm **Download** to fetch the chosen song and all its difficulties as unranked. EZ checks each file’s size and SHA-256 and validates the Extras charts before adding them. The original archive uses raw.githubusercontent.com. Extras uses github.com and release-assets.githubusercontent.com over HTTPS. Its server must support range requests. EZ downloads only the requested parts of the release archive.
 
 ### Import ZIP
 

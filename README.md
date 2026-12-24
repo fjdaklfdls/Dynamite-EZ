@@ -8,8 +8,8 @@
 
 | 平台 | 下载 | 版本与要求 |
 | --- | --- | --- |
+| iPhone / iPad | [**下载 iOS v1.2.0 IPA**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ.ipa) | [更新说明与校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/v1.2.0) · iOS / iPadOS 14 及以上 |
 | Android | [**下载 ARM64 APK**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/Dynamite-EZ-Android-arm64.apk) | [1.1.0-alpha.6 测试版](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/android-v1.1.0-alpha.6) · Android 8.0 及以上 · OpenGL ES 3.0 |
-| iPhone / iPad | [**下载 IPA**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ.ipa) | [iOS 稳定版与校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest) · iOS / iPadOS 14 及以上 |
 
 ## Android
 
@@ -20,6 +20,12 @@
 [安卓使用与迁移指南](android/README.zh-CN.md) · [测试记录](android/TESTING.md) · [安卓源码](android/) · [APK 校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/SHA256SUMS.txt)
 
 ## iPhone 和 iPad
+
+[iOS 1.2.0 对应源码](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ-iOS-source.zip) · [更新说明](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/v1.2.0)
+
+安装包仅保留原版教学曲，不包含 Dynamix 谱包。曲目按需下载或从本地导入。**Browse** 可按来源筛选，点星标收藏歌曲。**Single Play → Width** 可调音符宽度和触控范围（0.10×–2.00×）。小屏设备请打开 **More**。
+
+Practice 与 Custom 可以分别关闭 **Keep pitch**，使音调随速度变化。启用 **Auto Offset** 后，EZ 会分批分析本地谱面并保存结果。低置信度的建议也会自动应用，可为当前难度改用 0 ms。
 
 ### 安装
 
@@ -34,7 +40,7 @@
 
 如果你已经下载了上面的 IPA，直接跳过这一步。
 
-1. 在电脑上解压 [Dynamite-EZ-Patch.zip](https://github.com/fjdaklfdls/Dynamite-EZ/releases/latest/download/Dynamite-EZ-Patch.zip)，用新版 Chrome 或 Edge 打开 **Dynamite-EZ.html**。
+1. 在电脑上解压 [Dynamite-EZ-Patch.zip](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ-Patch.zip)，用新版 Chrome 或 Edge 打开 **Dynamite-EZ.html**。
 2. 选择 [EDTA-gif 谱面仓库提供的 iOS 1.0.2（build 59）](https://github.com/EDTA-gif/dynamite-charts-repository/releases/tag/Game_executable) 未经修改、未经重签的 `Dynamite_filesharing.ipa`。
 3. 点 **生成 EZ 安装包 → 保存 Dynamite-EZ.ipa**，再按上方步骤签名安装。文件只在本机处理，补丁会校验输入和输出文件。
 
@@ -51,7 +57,7 @@ EZ 会按横屏可用空间自动排布，避开屏幕边缘的开孔和主屏�
 
 先选好歌曲和难度。
 
-- **Practice** 开启后照常开歌。曲速 **0.50×–2.00×**，音符流速 **0.25×–4.00×**，判定窗口 **25%–200%**。点设置面板上的规则名称，在 Dynamite 固定时间窗和 Dynamix 按 BPM 与难度计算的时间窗之间切换。暂停时拖蓝色 A 和红色 B 设置循环，拖绿色播放头预览谱面。点 Resume 或游戏自带的继续键，从区间内的绿点继续。绿点在 A 之前或已经到达、超过 B 时，从 A 开始。Clear 清除循环。
+- **Practice** 开启后照常开歌。曲速 **0.25×–2.00×**，音符流速 **0.25×–4.00×**，判定窗口 **25%–200%**。点设置面板上的规则名称，在 Dynamite 固定时间窗和 Dynamix 按 BPM 与难度计算的时间窗之间切换。暂停时拖蓝色 A 和红色 B 设置循环，拖绿色播放头预览谱面。点 Resume 或游戏自带的继续键，从区间内的绿点继续。绿点在 A 之前或已经到达、超过 B 时，从 A 开始。Clear 清除循环。
 - **Custom** 用设好的参数打完整首。点 Start 开始。结算页顶部显示曲速、流速、判定规则和判定窗口。练习和自定义均不保存成绩。
 - 两种模式都可以选择 Dynamite 或 Dynamix 判定时间窗。Practice 的 Flow 和 Custom 的 Scroll factor 都以选曲页的 Speed 为基准。设为 **1.00×** 就沿用选曲页的流速。例如 Speed 为 **1.30**，自定义倍率为 **1.50×**，实际流速就是 **1.95**。结算页箭头后显示实际流速。判定窗口 **100%** 为常规设置。只想放慢音乐，直接改曲速即可，练习模式保留默认的 Keep flow 和 Keep timing 勾选。
 
@@ -59,7 +65,8 @@ EZ 会按横屏可用空间自动排布，避开屏幕边缘的开孔和主屏�
 
 在 Single Play 点 **Browse**。搜歌名、按曲名或难度排序，点封面回到选曲页。角标显示最高难度。下次打开 Browse 会回到之前的位置。
 
-- 用 **Browse → Chart Store** 打开 EDTA-gif 的 GitHub 谱面目录。这里收录 EZ 所用仓库版本的全部 1,510 首歌曲、2,136 张谱面，按曲下载。搜歌名、曲师或谱师，点封面，再点 Download。目录可以离线看，获取远程封面和下载歌曲需要能连接 raw.githubusercontent.com。
+- **Browse → Chart Store** 共收录 1,790 条歌曲。EDTA-gif 的 GitHub 仓库提供 1,510 首歌曲、2,136 张谱面。[Extras](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/charts-v1) 另有 280 条歌曲、377 个难度条目。安装包仅附带原版教学曲。
+- 目录可离线查看。封面预览可关闭。点 **Download** 下载所选歌曲及全部难度，通过大小、SHA-256 和谱面校验后按 Unranked 导入。EDTA-gif 需要连接 raw.githubusercontent.com。Extras 需要能通过 HTTPS 访问 github.com 和 release-assets.githubusercontent.com，并支持分段请求。只会下载所选歌曲对应的数据。
 
 ### 选择一种导入方法
 
