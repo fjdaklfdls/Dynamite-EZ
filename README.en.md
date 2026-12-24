@@ -7,7 +7,7 @@ An unofficial modification of Dynamite for Android, iPhone and iPad. Loop a few 
 | Platform | Download | Release and requirements |
 | --- | --- | --- |
 | iPhone / iPad | [**Download iOS v1.2.0 IPA**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ.ipa) | [Release notes and checksums](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/v1.2.0) · iOS / iPadOS 14+ |
-| Android | [**Download ARM64 APK**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/Dynamite-EZ-Android-arm64.apk) | [1.1.0-alpha.6 prerelease](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/android-v1.1.0-alpha.6) · Android 8.0+ · OpenGL ES 3.0 |
+| Android | [**Download ARM64 APK**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.20/Dynamite-EZ-Android-arm64.apk) | [1.1.0-alpha.20 prerelease](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/android-v1.1.0-alpha.20) · Android 8.0+ · OpenGL ES 3.0 |
 
 ## Android
 
@@ -15,7 +15,7 @@ An unofficial modification of Dynamite for Android, iPhone and iPad. Loop a few 
 2. **Add your first song.** Go to **Offline → Single Play → Browse**. An empty library is normal on first launch. Choose **Chart Store** to download a song or **Files → Import ZIP** to open a local pack.
 3. **Play or practice.** Select a song and difficulty, set PP cost to zero and choose **Practice** for loops or **Custom** for a full song. Both modes leave scores unsaved. Find frame rate and the FPS counter under **Single Play → More**.
 
-[Android guide and migration](android/README.md) · [Test report](android/TESTING.md) · [Android source](android/) · [APK checksums](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/SHA256SUMS.txt)
+[Android guide and migration](android/README.md) · [Test report](android/TESTING.md) · [Android source](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.20/Dynamite-EZ-Android-source.zip) · [APK checksums](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.20/SHA256SUMS.txt)
 
 ## iPhone and iPad
 

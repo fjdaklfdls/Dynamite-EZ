@@ -9,7 +9,7 @@
 | 平台 | 下载 | 版本与要求 |
 | --- | --- | --- |
 | iPhone / iPad | [**下载 iOS v1.2.0 IPA**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/v1.2.0/Dynamite-EZ.ipa) | [更新说明与校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/v1.2.0) · iOS / iPadOS 14 及以上 |
-| Android | [**下载 ARM64 APK**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/Dynamite-EZ-Android-arm64.apk) | [1.1.0-alpha.6 测试版](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/android-v1.1.0-alpha.6) · Android 8.0 及以上 · OpenGL ES 3.0 |
+| Android | [**下载 ARM64 APK**](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.20/Dynamite-EZ-Android-arm64.apk) | [1.1.0-alpha.20 测试版](https://github.com/fjdaklfdls/Dynamite-EZ/releases/tag/android-v1.1.0-alpha.20) · Android 8.0 及以上 · OpenGL ES 3.0 |
 
 ## Android
 
@@ -17,7 +17,7 @@
 2. **添加第一首歌。** 进入 **Offline → Single Play → Browse**。曲库为空时，点 **Chart Store** 下载歌曲，或点 **Files → Import ZIP** 导入谱包。
 3. **练习或打歌。** 选好歌曲和难度，把 PP 消耗设为 0，再点 **Practice** 分段循环或 **Custom** 整曲变速。这两种模式不保存成绩。帧率和 FPS 计数器在 **Single Play → More** 中设置。
 
-[安卓使用与迁移指南](android/README.zh-CN.md) · [测试记录](android/TESTING.md) · [安卓源码](android/) · [APK 校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.6/SHA256SUMS.txt)
+[安卓使用与迁移指南](android/README.zh-CN.md) · [测试记录](android/TESTING.md) · [安卓源码](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.20/Dynamite-EZ-Android-source.zip) · [APK 校验值](https://github.com/fjdaklfdls/Dynamite-EZ/releases/download/android-v1.1.0-alpha.20/SHA256SUMS.txt)
 
 ## iPhone 和 iPad
 
